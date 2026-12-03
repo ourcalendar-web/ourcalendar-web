@@ -45,7 +45,7 @@ body.map-expanded{overflow:hidden}
   <div id="status" role="status"></div>
 </div><section aria-labelledby="list-title"><h2 id="activeArea">검색할 지역을 선택하세요</h2>
 <nav class="result-nav" aria-label="식당 목록"><button id="nearbyTab" type="button" aria-pressed="true">주변 식당</button><button id="rankingTab" type="button" aria-pressed="false">추천 순위</button></nav>
-<div id="inputCandidates"><h3 id="candidateTitle">주변 식당</h3><p class="meta" id="candidateHint">OpenStreetMap에서 찾은 식당과 저장된 식당을 거리순으로 보여줘요. 네이버·구글의 현지 검색 결과는 지도 위 링크에서 볼 수 있어요.</p><label>주변 식당 이름 필터 <input type="search" id="nameFilter" placeholder="식당 이름"></label><div id="candidates"></div><div id="nearbyPages" class="controls" hidden><button id="prevNearby" type="button">이전</button><span id="pageStatus" role="status"></span><button id="nextNearby" type="button">다음</button></div></div>
+<div id="inputCandidates"><h3 id="candidateTitle">주변 식당</h3><p class="meta" id="candidateHint">OpenStreetMap에서 찾은 식당과 저장된 식당을 거리순으로 보여줘요. 네이버·구글의 현지 검색 결과는 지도 위 링크에서 볼 수 있어요.</p><label>주변 식당 이름 필터 <input type="search" id="nameFilter" placeholder="식당 이름"></label><div id="candidates"></div><button id="moreNearby" hidden type="button">같은 반경에서 식당 더 찾기</button><div id="nearbyPages" class="controls" hidden><button id="prevNearby" type="button">이전</button><span id="pageStatus" role="status"></span><button id="nextNearby" type="button">다음</button></div></div>
 <div id="rankingSection" hidden><h2 id="list-title">추천 순위</h2><p class="meta">출처별 리뷰 합계가 100건 이상이고 평가가 있는 식당을 최대 20위까지 보여줘요. 한국은 네이버 방문자 리뷰와 구글 평가를 사용해요.</p><details><summary>순위와 추천 점수 계산법</summary><p>기본 순위는 자료로 확인한 선정 연도 수로 정해요. 같은 해는 한 번만 세고, 횟수가 같으면 추천 점수, 거리순이에요. 확인된 연도만 집계해요. 한국은 블루리본, 일본은 타베로그 백명점·어워드를 사용해요.</p><p>확인된 출처의 5점 만점 별점을 출처마다 같은 비중으로 평균 내고 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 출처와 기준일이 표시된 기본 데이터에 이 기기에서 저장한 평가를 반영해요. 한국 블루리본은 1·2·3개에 +2·4·6점, 일본 타베로그 백명점은 +2점, 타베로그 어워드 동·은·금상은 +2·4·6점이에요. 한 지점의 확인된 최고 등급 한 건만 더해 최대 106점이에요. 부정 후기 감점은 검토한 표본을 쓰고, 같은 출처에 직접 입력한 검토 건수가 있으면 그 집계를 우선해요.</p></details><a class="review-action" id="researchReviews" target="_blank" rel="noopener noreferrer" hidden>검색 결과의 최신 후기 검토 · ChatGPT 열기 ↗</a><p role="status" id="notice"></p><p id="filterSummary" class="filter-summary" role="status"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div></div></section></div></main><script>
 const $ = id => document.getElementById(id);
 const platforms = {naver:'네이버', google:'구글', tabelog:'타베로그'};
@@ -646,7 +646,7 @@ function isMeatRestaurant(row) {
   const label=[row.name,...(row.aliases||[]),row.localName,cuisine].filter(Boolean).join(' ').normalize('NFKC').toLowerCase();
   const compact=label.replace(/\s+/g,'');
   return /삼겹살|오겹살|목살구이|돼지구이|돼지고기구이|통돼지구이|숯불닭갈비|닭갈비|숯불갈비|갈비구이|소갈비살|한우구이|한우명가|한우마을|정육식당|고깃집|고기집|고기구이|양꼬치|양갈비|곱창구이|막창구이|야키니쿠|야키토리|징기스칸|스테이크하우스|焼き?肉|焼き?鳥|ジンギスカン|ステーキハウス/.test(compact)
-    || /(?:돼지|한우|소|수제)갈비(?!탕|찜|국수|만두|전골)/.test(compact)
+    || /(?:돼지|한우|소|수제)갈비(?!탕|찜|국수|만두|전골)/.test(compact) || /갈비(?:\s*(?:본점|[가-힣]+점))?$/.test(row.name||'')
     || /(?:^|[^a-z])(?:korean[ _-]*bbq|bbq|barbe?cue|yakiniku|yakitori|steak[ -]?house)(?:$|[^a-z])/.test(label);
 }
 function guideRecord(row, country) {
@@ -858,6 +858,8 @@ async function fetchPlaces(provider, query, lat, lon, radius, signal) {
   return json.elements;
 }
 let currentArea='', pendingRows;
+let expandNearby=null;
+$('moreNearby').onclick=()=>expandNearby?.();
 function applyLive() {
   if(pendingRows) {rows=pendingRows;pendingRows=null;render();}
   $('applyLive').hidden=true;
@@ -879,7 +881,7 @@ function liveRows(elements,lat,lon,radius,area) {
 async function search(lat,lon,area='',options={}) {
   cancelRegionLookup();
   const id=stop(), signal=controller.signal, radius=Number($('radius').value);
-  center=[lat,lon];currentArea=area;areaRegion=options.region||null;region=areaRegion;regionMessage='';pendingRows=null;
+  center=[lat,lon];currentArea=area;areaRegion=options.region||null;region=areaRegion;regionMessage='';pendingRows=null;expandNearby=null;$('moreNearby').hidden=true;
   nearbyPage=0;$('nameFilter').value='';rows=[];showPlace(null);
   $('applyLive').hidden=true;$('recovery').hidden=true;$('mapFrame').hidden=false;
   $('sourceMaps').hidden=true;$('liveReviews').hidden=true;$('areaSearch').hidden=true;$('notice').textContent='';
@@ -897,7 +899,7 @@ async function search(lat,lon,area='',options={}) {
   if(options.preview){$('status').textContent=label+' · 저장된 식당 '+initial+'곳';return;}
   const query='[out:json][timeout:15];nwr["amenity"~"^(restaurant|fast_food|food_court)$"]["name"](around:'+radius+','+lat+','+lon+');out center;';
   const found=new Map();
-  let completed=false;
+  let completed=false, fullCount=0;
   const publish=(refreshing)=>{
     if(id!==generation)return;
     const fresh=Array.from(found.values());
@@ -921,7 +923,7 @@ async function search(lat,lon,area='',options={}) {
       const items=liveRows(elements,lat,lon,radius,area);
       if(partial && !items.length)return false;
       for(const row of items)if(!partial || !found.has(row.id))found.set(row.id,row);
-      if(!partial)completed=true;
+      if(!partial){completed=true;fullCount=items.length;}
       if(!completed || !partial)publish(!completed);
       return true;
     }catch{return false;}
@@ -936,6 +938,33 @@ async function search(lat,lon,area='',options={}) {
     publish(false);
     remember(Array.from(found.values()),[nation,lat.toFixed(3),lon.toFixed(3),radius].join('/'));
     $('recovery').hidden=!!found.size;
+    if(!fullCount && found.size) {
+      const button=$('moreNearby');button.hidden=false;button.disabled=false;
+      // The fallback feed returns the nearest matches. A user can also query
+      // points inside the selected circle without changing the search origin.
+      let quadrant=0;
+      expandNearby=async()=>{
+        if(button.disabled || quadrant>=4 || id!==generation)return;
+        button.disabled=true;button.textContent='반경 안의 다른 식당을 찾는 중…';
+        let responses=0;
+        for(let n=0;n<2 && quadrant<4;n++){
+          const angle=quadrant*Math.PI/2+Math.PI/4;
+          const y=Math.min(89.9,Math.max(-89.9,lat+0.52*radius*Math.cos(angle)/111195));
+          const x=((lon+0.52*radius*Math.sin(angle)/(111195*Math.max(.01,Math.cos(lat*Math.PI/180)))+540)%360)-180;
+          try{
+            const batch=await fetchPlaces('photon','',y,x,radius,signal);
+            if(id!==generation)return;
+            for(const row of liveRows(batch,lat,lon,radius,area))found.set(row.id,row);
+            responses++;quadrant++;publish(false);
+          }catch{break;}
+        }
+        if(id!==generation)return;
+        if(responses)remember(Array.from(found.values()),[nation,lat.toFixed(3),lon.toFixed(3),radius].join('/'));
+        else $('status').textContent=label+' · 추가 검색이 지연되어 현재 결과를 표시해요.';
+        button.disabled=false;button.hidden=quadrant>=4;button.textContent='같은 반경에서 식당 더 찾기';
+      };
+      button.textContent='같은 반경에서 식당 더 찾기';
+    }
   }else{
     $('status').textContent=label+' · 실시간 지도 연결 지연'+(initial?' · 저장된 '+initial+'곳 표시':' · 표시할 저장 자료 없음');
     $('recovery').hidden=false;
@@ -985,7 +1014,7 @@ async function findRegions(query,country,signal) {
     const cityName=country!=='KR' && cityNames[compact];
     const params=new URLSearchParams({q:cityName||query,format:'jsonv2',addressdetails:'1',limit:'8','accept-language':'ko,ja,en'});
     if(cityName||codes)params.set('countrycodes',cityName?'jp':codes);
-    if(cityName)params.set('layer','address');
+    params.set('layer','address');
     const found=await fetchJSON('https://nominatim.openstreetmap.org/search?'+params,signal,5500);
     if(Array.isArray(found)) {
       answered=true;
@@ -1027,7 +1056,7 @@ function setRegionMessage(message) {
 function clearArea(message) {
   cancelRegionLookup();stop();locationIntent++;center=null;areaRegion=null;currentArea='';regionMessage=message;
   try{sessionStorage.removeItem('ourcalendar.lastRegion');}catch{}
-  rows=[];visiblePlaces=[];pendingRows=null;nearbyPage=0;$('nameFilter').value='';
+  rows=[];visiblePlaces=[];pendingRows=null;expandNearby=null;$('moreNearby').hidden=true;nearbyPage=0;$('nameFilter').value='';
   $('applyLive').hidden=true;$('recovery').hidden=true;$('sourceMaps').hidden=true;$('liveReviews').hidden=true;$('mapFrame').hidden=true;
   $('areaSearch').hidden=true;$('notice').textContent='';$('city').value='';
   showPlace(null);setRegionMessage(message);
