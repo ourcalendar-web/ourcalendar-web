@@ -1,3 +1,172 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우리달력♡ 맛집</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>*{box-sizing:border-box}body{margin:0;background:#fff8fb;font-family:system-ui,'Noto Sans KR',sans-serif;color:#302932}header{background:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5dce6}h1{font-size:24px;margin:0;color:#df467c}main{max-width:1150px;margin:auto;padding:24px 16px}h2{margin:0 0 8px}p{color:#71636d}.panel{background:white;border:1px solid #f4dce6;border-radius:20px;padding:18px;box-shadow:0 5px 24px #eac4d421}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}button,select,input{font:inherit;border:1px solid #e8cbd7;border-radius:11px;background:white;padding:10px 12px}button{cursor:pointer}button.primary{background:#e94d86;color:white;border-color:#e94d86}button.active{background:#ffe0eb;color:#c52e68}input{min-width:160px;flex:1}.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}#map{height:490px;border-radius:14px;z-index:0}.list{height:490px;overflow:auto}.item{border-bottom:1px solid #f2e5ea;padding:12px 3px}.item b{display:block;margin-bottom:5px}.meta{font-size:13px;color:#756771}.links a{display:inline-block;margin:6px 8px 0 0;color:#c52e68;font-size:13px}#status{font-size:14px;color:#795a6b;min-height:22px}.pill{background:#ffe1ec;color:#b52e62;border-radius:50px;padding:7px 12px;font-size:13px}.note{font-size:13px;line-height:1.7;margin-top:14px}a{color:#b92d67}@media(max-width:760px){.layout{grid-template-columns:1fr}#map{height:330px}.list{height:auto;max-height:550px}header{padding:15px}h1{font-size:20px}}</style></head><body><header><h1>♡ 우리달력♡</h1><span class="pill">🍴 맛집 추천</span></header><main><div class="panel"><h2>우리 주변 맛집 TOP 10 ♡</h2><p>GPS로 한국·일본을 자동 판별하고 주변 식당을 지도와 목록으로 보여줘요.</p><div class="controls"><button class="primary" id="gps">📍 내 위치 찾기</button><select id="country"><option value="auto">국가 자동</option><option value="KR">🇰🇷 한국</option><option value="JP">🇯🇵 일본</option></select><select id="radius"><option value="3000">3km</option><option value="5000">5km</option><option value="10000" selected>10km</option><option value="20000">20km</option><option value="30000">30km</option></select><select id="city"><option value="36.6109,127.3256">청주 옥산</option><option value="36.3333,126.6128">보령</option><option value="35.6762,139.6503">도쿄</option><option value="43.0618,141.3545">삿포로</option><option value="33.5902,130.4017">후쿠오카</option></select><button id="citygo">선택 지역 검색</button></div><div id="status" role="status">시작하려면 내 위치 찾기 또는 선택 지역 검색을 눌러주세요.</div><div class="layout"><div id="map"></div><div class="list" id="results"><p>검색 결과가 여기에 표시됩니다.</p></div></div><div class="note"><b>평가 기준:</b> 기본 100점 − 반복 부정 리뷰 최대 30점. 현재 버전은 리뷰 API가 연결되지 않아 점수를 산정하지 않으며, TOP 10은 근접 식당 후보 목록입니다. 국가별 사이트에서 후기를 직접 비교할 수 있습니다. 지도·장소 정보는 OpenStreetMap 기반이며 정확성 및 최신성이 보장되지 않습니다.</div></div></main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
-const map=L.map('map').setView([36.6109,127.3256],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);const layer=L.layerGroup().addTo(map);let point=null,detected='KR';const $=id=>document.getElementById(id);const status=s=>$('status').textContent=s;const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function country(){return $('country').value==='auto'?detected:$('country').value}function sites(name){const q=encodeURIComponent(name),c=country();return c==='JP'?[['타베로그','https://tabelog.com/rstLst/?sw='+q],['구글맵','https://www.google.com/maps/search/?api=1&query='+q],['핫페퍼','https://www.hotpepper.jp/'],['Retty','https://retty.me/'],['구루나비','https://www.gnavi.com/']]:[['네이버','https://map.naver.com/p/search/'+q],['카카오','https://map.kakao.com/?q='+q],['구글맵','https://www.google.com/maps/search/?api=1&query='+q],['다이닝코드','https://www.diningcode.com/'],['식신','https://www.siksinhot.com/']]}async function detect(lat,lon){try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&zoom=3&accept-language=en`);if(!r.ok)throw Error('reverse');const j=await r.json();detected=j.address?.country_code?.toUpperCase()==='JP'?'JP':'KR'}catch(e){detected=(lat>24&&lat<46&&lon>128&&lon<147)?'JP':'KR'}}async function search(lat,lon){point=[lat,lon];layer.clearLayers();map.setView(point,12);L.circleMarker(point,{radius:8,color:'#2875ed',fillOpacity:1}).addTo(layer).bindPopup('검색 기준 위치');status('국가 확인 및 주변 식당 검색 중…');if($('country').value==='auto')await detect(lat,lon);const r=Number($('radius').value);const query=`[out:json][timeout:25];(node["amenity"="restaurant"](around:${r},${lat},${lon});way["amenity"="restaurant"](around:${r},${lat},${lon}););out center 80;`;try{const res=await fetch('https://overpass.kumi.systems/api/interpreter',{method:'POST',body:new URLSearchParams({data:query})});if(!res.ok)throw Error('검색 서버 응답 오류');const json=await res.json();const rows=(json.elements||[]).map(x=>({name:x.tags?.['name:ko']||x.tags?.name||x.tags?.['name:ja'],lat:x.lat??x.center?.lat,lon:x.lon??x.center?.lon,type:x.tags?.cuisine||'음식점'})).filter(x=>x.name&&Number.isFinite(x.lat)&&Number.isFinite(x.lon)).map(x=>({...x,d:map.distance(point,[x.lat,x.lon])})).sort((a,b)=>a.d-b.d).slice(0,10);$('results').innerHTML=rows.length?'':'<p>이 지역에서 식당 정보를 찾지 못했습니다.</p>';rows.forEach((x,i)=>{L.marker([x.lat,x.lon]).addTo(layer).bindPopup(`${i+1}위 후보: ${escapeHTML(x.name)}`);const div=document.createElement('div');div.className='item';div.innerHTML=`<b>${i+1}. ${escapeHTML(x.name)}</b><div class="meta">${escapeHTML(x.type)} · ${(x.d/1000).toFixed(1)}km · 평가 데이터 없음</div><div class="links">${sites(x.name+' '+(country()==='JP'?'日本':'한국')).map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}</div>`;$('results').append(div)});status(`${country()==='JP'?'🇯🇵 일본':'🇰🇷 한국'} 검색 모드 · 거리순 식당 후보 ${rows.length}곳 (평점 순위 아님)`)}catch(e){$('results').innerHTML='<p>식당 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해주세요. 공개 검색 서버가 혼잡할 수 있습니다.</p>';status('검색 실패: '+e.message)}}$('gps').onclick=()=>{if(!navigator.geolocation){status('이 브라우저는 GPS를 지원하지 않습니다.');return}status('위치 권한을 요청 중…');navigator.geolocation.getCurrentPosition(p=>search(p.coords.latitude,p.coords.longitude),e=>status('GPS 확인 실패: '+e.message+' · 지역을 직접 선택할 수 있습니다.'),{enableHighAccuracy:true,timeout:15000})};$('citygo').onclick=()=>{const [lat,lon]=$('city').value.split(',').map(Number);search(lat,lon)};$('country').onchange=()=>{if(point)search(...point)};$('radius').onchange=()=>{if(point)search(...point)};
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우리달력♡ 맛집</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>*{box-sizing:border-box}body{margin:0;background:#fff8fb;font-family:system-ui,'Noto Sans KR',sans-serif;color:#302932}header{background:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5dce6}h1{font-size:24px;margin:0;color:#df467c}main{max-width:1150px;margin:auto;padding:24px 16px}h2{margin:0 0 8px}p{color:#71636d}.panel{background:white;border:1px solid #f4dce6;border-radius:20px;padding:18px;box-shadow:0 5px 24px #eac4d421}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}button,select,input{font:inherit;border:1px solid #e8cbd7;border-radius:11px;background:white;padding:10px 12px}button{cursor:pointer}button.primary{background:#e94d86;color:white;border-color:#e94d86}button.active{background:#ffe0eb;color:#c52e68}input{min-width:160px;flex:1}.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}#map{height:490px;border-radius:14px;z-index:0}.list{height:490px;overflow:auto}.item{border-bottom:1px solid #f2e5ea;padding:12px 3px}.item b{display:block;margin-bottom:5px}.meta{font-size:13px;color:#756771}.links a{display:inline-block;margin:6px 8px 0 0;color:#c52e68;font-size:13px}#status{font-size:14px;color:#795a6b;min-height:22px}.pill{background:#ffe1ec;color:#b52e62;border-radius:50px;padding:7px 12px;font-size:13px}.note{font-size:13px;line-height:1.7;margin-top:14px}a{color:#b92d67}@media(max-width:760px){.layout{grid-template-columns:1fr}#map{height:330px}.list{height:auto;max-height:550px}header{padding:15px}h1{font-size:20px}}#map{height:310px}section{margin-top:24px}.item{padding:18px 0}.item h3{margin:0}.item p{margin:8px 0}.item strong{display:block;margin:8px 0;color:#a52655}details{padding:6px 0}summary{cursor:pointer;font-weight:600}details a{display:inline-block;margin:8px 0}.fields,fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}fieldset{margin:10px 0;border:1px solid #edd8e1;border-radius:10px}form label{display:grid;gap:4px;font-size:14px}form input{min-width:0;width:100%}.feedback{color:#a12643}#notice:empty{display:none}section{max-width:780px;margin-inline:auto}</style></head><body><header><h1>♡ 우리달력♡</h1><span class="pill">🍴 맛집 추천</span></header><main><div class="panel"><h2>주변 맛집 찾기</h2><p>주변 식당을 찾고, 직접 확인한 후기를 비교해 보세요.</p><div class="controls"><button class="primary" id="gps">📍 내 위치 찾기</button><select id="country"><option value="auto">국가 자동</option><option value="KR">🇰🇷 한국</option><option value="JP">🇯🇵 일본</option></select><select id="radius"><option value="3000">3km</option><option value="5000">5km</option><option value="10000" selected>10km</option><option value="20000">20km</option><option value="30000">30km</option></select><select id="city"><option data-region="KR" value="36.6109,127.3256">청주 옥산</option><option data-region="KR" value="36.3333,126.6128">보령</option><option data-region="JP" value="35.6762,139.6503">도쿄</option><option data-region="JP" value="43.0618,141.3545">삿포로</option><option data-region="JP" value="33.5902,130.4017">후쿠오카</option></select><button id="citygo">선택 지역 검색</button></div><div id="status" role="status">시작하려면 내 위치 찾기 또는 선택 지역 검색을 눌러주세요.</div><div id="map"></div><section aria-labelledby="list-title"><h2 id="list-title">맛집 목록</h2><p class="meta">출처별 전체 리뷰 합계가 100개 이상이고 평가가 입력된 식당만 추천 점수순으로 최대 10곳 표시해요.</p><details><summary>추천 점수 계산법</summary><p>입력한 출처의 5점 만점 별점 평균을 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 이 기기에 입력한 값만 사용해요.</p></details><p role="status" id="notice"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div><details id="inputCandidates"><summary id="candidateTitle">평가 입력용 후보</summary><p>출처별로 식당과 지점을 확인하고 전체 리뷰 수와 평가를 입력하세요. 가까운 후보 20곳을 표시하며, 이름으로 다른 후보도 찾을 수 있어요.</p><label>후보 이름 검색 <input type="search" id="nameFilter"></label><div id="candidates"></div></details></section></div></main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+const $ = id => document.getElementById(id);
+const platforms = {naver:'네이버', kakao:'카카오', google:'구글', tabelog:'타베로그'};
+const issues = {taste:'맛·음식 상태',service:'응대',clean:'위생',wait:'대기',value:'가격',other:'기타'};
+const prefix = 'ourcalendar.reviews.v1.';
+const cache = new Map();
+let rows = [], generation = 0, center, region, controller;
+const map = window.L ? L.map('map').setView([36.6109,127.3256],12) : null;
+const markers = map ? L.layerGroup().addTo(map) : null;
+if (map) L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
+else $('map').textContent = '지도를 불러오지 못했어요. 아래에서 목록을 확인할 수 있어요.';
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  if(text !== undefined) el.textContent = text;
+  if(cls) el.className = cls;
+  return el;
+}
+function evidence(id) {
+  if (!cache.has(id)) {
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem(prefix+id)) || {}; } catch {}
+    cache.set(id,data);
+  }
+  return cache.get(id);
+}
+function sources() { return region === 'JP' ? ['google','tabelog'] : ['naver','kakao','google']; }
+function searchLink(key, row) {
+  const query = encodeURIComponent([row.name,row.address || row.area].filter(Boolean).join(' '));
+  return {naver:'https://map.naver.com/p/search/'+query,kakao:'https://map.kakao.com/?q='+query,google:'https://www.google.com/maps/search/?api=1&query='+query,tabelog:'https://tabelog.com/rstLst/?sw='+query}[key];
+}
+function score(data, keys) {
+  let total=0, negative=0, reviewed=0, published=0;
+  const ratings=[], counts={};
+  for(const key of keys) {
+    const entry=data[key];
+    if(!entry) continue;
+    if(entry.rating!=null) ratings.push(entry.rating);
+    if(entry.total>0) reviewed++;
+    total+=entry.total; published+=entry.published||0;
+    for(const [issue,n] of Object.entries(entry.counts)) {
+      negative+=n;
+      counts[issue]=(counts[issue]||0)+n;
+    }
+  }
+  if(!total && !ratings.length) return null;
+  const base=ratings.length ? 20*ratings.reduce((a,b)=>a+b,0)/ratings.length : 80;
+  const repeated=Object.entries(counts).filter(([k,n])=>k!=='other' && n>=2);
+  const fraction=total ? 65*negative/(total+2) : 0;
+  const repeat=Math.min(20,repeated.reduce((sum,[,n])=>sum+5*(n-1),0));
+  return {published,value:Math.max(0,Math.round(base-fraction-repeat)),total,negative,reviewed,ratings:ratings.length,base:Math.round(base),penalty:Math.round(fraction),repeat,repeated};
+}
+function field(label, value, min, max, step) {
+  const wrapper=node('label',label), input=node('input');
+  input.type='number'; input.min=min; input.max=max; input.step=step;
+  input.inputMode=step===1?'numeric':'decimal'; input.value=value??'';
+  wrapper.append(input); return [wrapper,input];
+}
+function editor(row,key,data) {
+  const panel=node('details'), entry=data[key]||{counts:{}};
+  panel.append(node('summary',platforms[key]+' · '+(entry.total || entry.rating!=null ? (entry.rating!=null?'★ '+entry.rating+' · ':'')+'후기 '+(entry.total||0)+'건':'입력 전')));
+  const link=node('a',platforms[key]+'에서 식당 확인 ↗');
+  link.href=searchLink(key,row);link.target='_blank';link.rel='noopener noreferrer';
+  const form=node('form'), grid=node('div',undefined,'fields');
+  const [rLabel,rating]=field('별점 (선택, 1~5)',entry.rating,1,5,0.01);
+  const [pLabel,published]=field('사이트에 표시된 전체 리뷰 수',entry.published,0,10000000,1);
+  const [tLabel,total]=field('읽은 후기 전체 수',entry.total,0,10000,1);
+  grid.append(pLabel,rLabel,tLabel);
+  const counts={};
+  const reasons=node('fieldset');reasons.append(node('legend','부정 후기 수 · 후기 한 건당 주된 이유 하나'));
+  for(const [id,label] of Object.entries(issues)) {
+    const [wrap,input]=field(label,entry.counts[id]||'',0,10000,1);
+    reasons.append(wrap);counts[id]=input;
+  }
+  const save=node('button','평가 저장'), error=node('p','','feedback');error.setAttribute('role','alert');
+  form.append(grid,reasons,save,error);panel.append(link,form);
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const n=Number(total.value), c=Object.fromEntries(Object.entries(counts).map(([k,i])=>[k,Number(i.value)]));
+    if(Object.values(c).reduce((a,b)=>a+b,0)>n){error.textContent='부정 후기 합계가 읽은 후기 전체 수보다 많아요.';return;}
+    if(published.value && n>Number(published.value)){error.textContent='읽은 후기 수가 사이트 전체 리뷰 수보다 많아요.';return;}
+    const next={...evidence(row.id)};
+    if(!n && !rating.value && !published.value) delete next[key];
+    else next[key]={published:published.value?Number(published.value):null,rating:rating.value?Number(rating.value):null,total:n,counts:c};
+    cache.set(row.id,next);
+    try {localStorage.setItem(prefix+row.id,JSON.stringify(next));$('notice').textContent=row.name+' 평가를 이 기기에 저장하고 순위를 갱신했어요.';}
+    catch {$('notice').textContent='순위에 반영했어요. 이 브라우저에서는 기기에 저장할 수 없어요.';}
+    render();
+  };
+  return panel;
+}
+function render() {
+  const list=$('results'); list.replaceChildren();
+  markers?.clearLayers();
+  if(center && map) L.circleMarker(center,{radius:7,color:'#2875ed'}).addTo(markers).bindPopup('검색 기준 위치');
+  const candidates=$('candidates'); candidates.replaceChildren();
+  const ranked=rows.map(row=>({...row,score:score(evidence(row.id),sources()),published:sources().reduce((sum,k)=>sum+(evidence(row.id)[k]?.published||0),0)})).sort((a,b)=>(b.score?.value??-1)-(a.score?.value??-1)||a.distance-b.distance);
+  const qualifies=row=>row.published>=100 && row.score;
+  const recommended=ranked.filter(qualifies).slice(0,10);
+  const pending=ranked.filter(row=>!qualifies(row)).sort((a,b)=>a.distance-b.distance);
+  const query=$('nameFilter').value.trim().toLowerCase();
+  const matching=pending.filter(row=>row.name.toLowerCase().includes(query));
+  $('candidateTitle').textContent='평가 입력용 후보 ('+pending.length+'곳)';
+  if(!recommended.length) list.append(node('p','전체 리뷰 100개 이상과 평가가 확인된 식당이 아직 없어요.'));
+  for(const [i,row] of [...recommended,...matching.slice(0,20)].entries()) {
+    const card=node('article',undefined,'item'), s=row.score;
+    card.append(node('h3',(qualifies(row)?(i+1)+'. ':'')+row.name),node('p',[row.type,(row.distance/1000).toFixed(1)+'km',row.address].filter(Boolean).join(' · '),'meta'));
+    card.append(node('p','확인된 전체 리뷰 '+row.published+'개','meta'));
+    card.append(node('strong',qualifies(row) ? '추천 '+s.value+'점'+(s.total<5?' · 후기 표본 부족':'') : (row.published>=100?'평가 입력 대기':'추천 제외 · 리뷰 100개 미확인')));
+    if(s) {
+      const repeated=s.repeated.map(([k,n])=>issues[k]+' '+n+'건').join(', ');
+      card.append(node('p',(s.ratings?'별점 기준 ':'별점 미입력 기본 ')+s.base+'점 · 부정 후기 '+s.negative+'/'+s.total+'건 (−'+s.penalty+'점)'+(s.repeat?' · 반복 불만 '+repeated+' (−'+s.repeat+'점)':''),'meta'));
+    }
+    for(const key of sources()) card.append(editor(row,key,evidence(row.id)));
+    (qualifies(row)?list:candidates).append(card);
+    if(map) L.marker([row.lat,row.lon]).addTo(markers).bindPopup(node('span',row.name));
+  }
+  if(!matching.length) candidates.append(node('p','입력할 후보가 없어요.'));
+}
+function distance(lat,lon) {
+  const rad=Math.PI/180;
+  const a=Math.sin((lat-center[0])*rad/2)**2+Math.cos(center[0]*rad)*Math.cos(lat*rad)*Math.sin((lon-center[1])*rad/2)**2;
+  return 12742000*Math.asin(Math.min(1,Math.sqrt(a)));
+}
+function stop() { controller?.abort(); controller=new AbortController();return ++generation; }
+async function countryFor(lat,lon,signal) {
+  if($('country').value!=='auto')return $('country').value;
+  const city=$('city').selectedOptions[0];
+  if(city.value===lat+','+lon)return city.dataset.region;
+  try {
+    const res=await fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=3&lat='+lat+'&lon='+lon,{signal:AbortSignal.any([signal,AbortSignal.timeout(4500)])});
+    if(res.ok){const code=(await res.json()).address?.country_code;if(code)return code==='jp'?'JP':'KR';}
+  } catch {}
+  return lon>130 || (lat<35 && lon>128.7)?'JP':'KR';
+}
+async function search(lat,lon,area='') {
+  const id=stop(), signal=controller.signal;
+  center=[lat,lon];rows=[];map?.setView(center,13);render();
+  $('notice').textContent='';$('status').textContent='주변 식당을 찾고 있어요…';
+  const nation=await countryFor(lat,lon,signal);if(id!==generation)return;
+  region=nation;
+  const radius=Number($('radius').value);
+  const query='[out:json][timeout:18];nwr["amenity"="restaurant"]["name"](around:'+radius+','+lat+','+lon+');out center;';
+  for(const host of ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter']) {
+    try {
+      const response=await fetch(host+'?data='+encodeURIComponent(query),{signal:AbortSignal.any([signal,AbortSignal.timeout(22000)])});
+      if(!response.ok)throw Error();
+      const json=await response.json();if(json.remark||!Array.isArray(json.elements))throw Error();
+      if(id!==generation)return;
+      const seen=new Set();
+      rows=json.elements.flatMap(x=>{
+        const t=x.tags||{},name=t['name:ko']||t.name, y=x.lat??x.center?.lat, z=x.lon??x.center?.lon;
+        if(!name||!Number.isFinite(y)||!Number.isFinite(z))return [];
+        const d=distance(y,z), location=name+'|'+y.toFixed(4)+'|'+z.toFixed(4);
+        if(d>radius||seen.has(location))return [];seen.add(location);
+        return [{id:x.type+'/'+x.id,name,lat:y,lon:z,distance:d,type:t.cuisine||'음식점',area,address:t['addr:full']||[t['addr:city'],t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' ')}];
+      });
+      render();$('status').textContent=(region==='JP'?'일본':'한국')+' · 후보 '+rows.length+'곳 검색 완료';return;
+    } catch { if(id!==generation)return; }
+  }
+  $('status').textContent='식당 검색 서버에 연결하지 못했어요. 잠시 후 다시 검색해 주세요.';
+}
+function citySearch(){const option=$('city').selectedOptions[0];search(...option.value.split(',').map(Number),option.textContent);}
+$('citygo').onclick=citySearch;
+$('gps').onclick=()=>{
+  const id=stop();$('status').textContent='현재 위치를 확인하고 있어요…';
+  if(!navigator.geolocation){$('status').textContent='지역을 선택해 검색해 주세요.';return;}
+  navigator.geolocation.getCurrentPosition(p=>{if(id===generation)search(p.coords.latitude,p.coords.longitude);},()=>{if(id===generation)$('status').textContent='위치를 확인할 수 없어요. 지역을 선택해 주세요.';},{timeout:12000});
+};
+for(const key of ['country','radius']) $(key).onchange=()=>{if(center)search(...center);};
+
+$('nameFilter').oninput=render;
 </script></body></html>
