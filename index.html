@@ -1,4 +1,42 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우리달력♡ 맛집</title><style>*{box-sizing:border-box}body{margin:0;background:#fff8fb;font-family:system-ui,'Noto Sans KR',sans-serif;color:#302932}header{background:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5dce6}h1{font-size:24px;margin:0;color:#df467c}main{max-width:1150px;margin:auto;padding:24px 16px}h2{margin:0 0 8px}p{color:#71636d}.panel{background:white;border:1px solid #f4dce6;border-radius:20px;padding:18px;box-shadow:0 5px 24px #eac4d421}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}button,select,input{font:inherit;border:1px solid #e8cbd7;border-radius:11px;background:white;padding:10px 12px}button{cursor:pointer}button.primary{background:#e94d86;color:white;border-color:#e94d86}button.active{background:#ffe0eb;color:#c52e68}input{min-width:160px;flex:1}.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}#map{height:490px;border-radius:14px;z-index:0}.list{height:490px;overflow:auto}.item{border-bottom:1px solid #f2e5ea;padding:12px 3px}.item b{display:block;margin-bottom:5px}.meta{font-size:13px;color:#756771}.links a{display:inline-block;margin:6px 8px 0 0;color:#c52e68;font-size:13px}#status{font-size:14px;color:#795a6b;min-height:22px}.pill{background:#ffe1ec;color:#b52e62;border-radius:50px;padding:7px 12px;font-size:13px}.note{font-size:13px;line-height:1.7;margin-top:14px}a{color:#b92d67}@media(max-width:760px){.layout{grid-template-columns:1fr}#map{height:330px}.list{height:auto;max-height:550px}header{padding:15px}h1{font-size:20px}}#map{height:310px}section{margin-top:24px}.item{padding:18px 0}.item h3{margin:0}.item p{margin:8px 0}.item strong{display:block;margin:8px 0;color:#a52655}details{padding:6px 0}summary{cursor:pointer;font-weight:600}details a{display:inline-block;margin:8px 0}.fields,fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}fieldset{margin:10px 0;border:1px solid #edd8e1;border-radius:10px}form label{display:grid;gap:4px;font-size:14px}form input{min-width:0;width:100%}.feedback{color:#a12643}#notice:empty{display:none}section{max-width:780px;margin-inline:auto}[hidden]{display:none!important}#recovery{align-items:center}.comparison{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.comparison caption{text-align:left;font-weight:600;padding:4px 0}.comparison th,.comparison td{border-bottom:1px solid #f2e5ea;padding:7px 4px;text-align:right}.comparison th:first-child{text-align:left}.comparison thead th{color:#756771;font-size:12px}.comparison a{display:inline-block;padding:3px 0}.comparison small{display:block;font-weight:400;color:#756771}</style></head><body><header><h1>♡ 우리달력♡</h1><span class="pill">🍴 맛집 추천</span></header><main><div class="panel"><h2>주변 맛집 찾기</h2><p>검색 반경 안에서 리뷰 100개 이상인 식당을 찾아요.</p><div class="controls"><button class="primary" id="gps">📍 내 위치 찾기</button><select id="country"><option value="auto">국가 자동</option><option value="KR">🇰🇷 한국</option><option value="JP">🇯🇵 일본</option></select><select id="radius"><option value="3000">3km</option><option value="5000">5km</option><option value="10000" selected>10km</option><option value="20000">20km</option><option value="30000">30km</option></select><select id="city"><option data-region="KR" value="36.664781,127.375912">청주 옥산</option><option data-region="KR" value="36.3333,126.6128">보령</option><option data-region="JP" value="35.6762,139.6503">도쿄</option><option data-region="JP" value="43.0618,141.3545">삿포로</option><option data-region="JP" value="33.5902,130.4017">후쿠오카</option></select><button id="citygo">선택 지역 검색</button></div><div id="status" role="status">시작하려면 내 위치 찾기 또는 선택 지역 검색을 눌러주세요.</div><div class="controls" id="recovery" hidden><button id="retry" type="button">주변 후보 다시 검색</button><a id="mapsearch" target="_blank" rel="noopener noreferrer">구글 지도에서 주변 식당 보기 ↗</a></div><button id="applyLive" type="button" hidden>입력을 마치고 검색 결과 보기</button><div id="map"></div><section aria-labelledby="list-title"><h2 id="list-title">맛집 목록</h2><p class="meta">출처별 리뷰 합계가 100건 이상이고 평가가 있는 식당을 최대 10곳 보여줘요. 네이버는 방문자 리뷰, 카카오는 별점 평가 건수를 사용해요.</p><details><summary>추천 점수 계산법</summary><p>확인된 출처의 5점 만점 별점을 출처마다 같은 비중으로 평균 내고 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 출처와 기준일이 표시된 기본 데이터에 이 기기에서 저장한 평가를 반영해요.</p></details><p role="status" id="notice"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div><details id="inputCandidates"><summary id="candidateTitle">평가 입력용 후보</summary><p>출처별로 식당과 지점을 확인하고 전체 리뷰 수와 평가를 입력하세요. 가까운 후보 20곳을 표시하며, 이름으로 다른 후보도 찾을 수 있어요.</p><label>후보 이름 검색 <input type="search" id="nameFilter"></label><div id="candidates"></div></details></section></div></main><script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우리달력♡ 맛집</title><style>*{box-sizing:border-box}body{margin:0;background:#fff8fb;font-family:system-ui,'Noto Sans KR',sans-serif;color:#302932}header{background:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5dce6}h1{font-size:24px;margin:0;color:#df467c}main{max-width:1150px;margin:auto;padding:24px 16px}h2{margin:0 0 8px}p{color:#71636d}.panel{background:white;border:1px solid #f4dce6;border-radius:20px;padding:18px;box-shadow:0 5px 24px #eac4d421}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}button,select,input{font:inherit;border:1px solid #e8cbd7;border-radius:11px;background:white;padding:10px 12px}button{cursor:pointer}button.primary{background:#e94d86;color:white;border-color:#e94d86}button.active{background:#ffe0eb;color:#c52e68}input{min-width:160px;flex:1}.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}#map{height:490px;border-radius:14px;z-index:0}.list{height:490px;overflow:auto}.item{border-bottom:1px solid #f2e5ea;padding:12px 3px}.item b{display:block;margin-bottom:5px}.meta{font-size:13px;color:#756771}.links a{display:inline-block;margin:6px 8px 0 0;color:#c52e68;font-size:13px}#status{font-size:14px;color:#795a6b;min-height:22px}.pill{background:#ffe1ec;color:#b52e62;border-radius:50px;padding:7px 12px;font-size:13px}.note{font-size:13px;line-height:1.7;margin-top:14px}a{color:#b92d67}@media(max-width:760px){.layout{grid-template-columns:1fr}#map{height:330px}.list{height:auto;max-height:550px}header{padding:15px}h1{font-size:20px}}#map{height:310px}section{margin-top:24px}.item{padding:18px 0}.item h3{margin:0}.item p{margin:8px 0}.item strong{display:block;margin:8px 0;color:#a52655}details{padding:6px 0}summary{cursor:pointer;font-weight:600}details a{display:inline-block;margin:8px 0}.fields,fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}fieldset{margin:10px 0;border:1px solid #edd8e1;border-radius:10px}form label{display:grid;gap:4px;font-size:14px}form input{min-width:0;width:100%}.feedback{color:#a12643}#notice:empty{display:none}section{max-width:780px;margin-inline:auto}[hidden]{display:none!important}#recovery{align-items:center}.comparison{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.comparison caption{text-align:left;font-weight:600;padding:4px 0}.comparison th,.comparison td{border-bottom:1px solid #f2e5ea;padding:7px 4px;text-align:right}.comparison th:first-child{text-align:left}.comparison thead th{color:#756771;font-size:12px}.comparison a{display:inline-block;padding:3px 0}.comparison small{display:block;font-weight:400;color:#756771}
+.map-frame{position:relative;isolation:isolate;display:flex;flex-direction:column;height:clamp(420px,60vh,610px);margin:14px 0 0;border:1px solid #d5dcd6;border-radius:18px;background:#f4f6f3;overflow:hidden;color:#25342c}
+.map-stage{position:relative;flex:1;min-height:0}.map-frame #map{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:#e6ede6;z-index:0}
+.map-frame #status{background:white;border-top:1px solid #e3e7e3;padding:7px 12px;font-size:12px;color:#49574e}
+.map-tools{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+.map-tools button,.area-search,.map-frame .leaflet-control-zoom{box-shadow:0 2px 8px #25352d36;border:1px solid #d3dbd5;background:white}
+.map-tools button{width:42px;height:42px;display:grid;place-items:center;padding:0;border-radius:12px;color:#30463d;font-size:23px;line-height:1}
+.map-candidates{position:absolute;bottom:20px;left:10px;padding:7px 10px;border:1px solid #cfdbd1;border-radius:18px;background:white;font-size:12px;color:#334f41;box-shadow:0 1px 4px #25352d22}
+.map-candidates[aria-pressed="true"]{background:#e0ece3;color:#204d31}
+.target-icon{width:16px;height:16px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;outline:2px dotted currentColor;outline-offset:2px}
+.target-icon:after{content:"";width:4px;height:4px;background:currentColor;border-radius:50%}
+.area-search{position:absolute;top:12px;left:50%;transform:translateX(-50%);border-radius:24px;font-size:14px;padding:10px 16px;white-space:nowrap;font-weight:650;color:#185b86}
+.map-frame .leaflet-control-zoom{border-radius:10px;overflow:hidden}.map-frame .leaflet-control-zoom a{width:34px;height:34px;line-height:34px}
+.map-frame .leaflet-control-attribution{font-size:10px}.map-frame .map-pin{background:transparent;border:0}
+.map-pin .pin-shape{display:grid;place-items:center;position:absolute;inset:0 0 6px;border-radius:50% 50% 50% 0;border:2px solid white;background:#b84330;transform:rotate(-45deg);box-shadow:0 1px 4px #342a264d}
+.map-pin .pin-rank{position:relative;display:block;text-align:center;line-height:25px;color:white;font:700 14px/25px system-ui}
+.map-pin.pending .pin-shape{background:#60746c}.map-pin.pending .pin-rank{font-size:12px;line-height:19px}
+.map-pin.selected .pin-shape{background:#164d79;box-shadow:0 0 0 3px #b5dcff}.map-pin:focus-visible{outline:3px solid #164d79;border-radius:6px}
+.place-sheet{flex:none;background:white;border-top:1px solid #dce2dd;padding:12px 14px;color:#24362b}.sheet-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sheet-heading h3{margin:0;font-size:18px}.place-sheet p{margin:4px 0;font-size:13px;color:#4c5d54}.sheet-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.sheet-actions a,.sheet-actions button{font:600 13px/1.3 system-ui;border-radius:24px;padding:9px 14px;text-decoration:none;border:1px solid #ccd6d2;background:white;color:#244a59}
+.sheet-actions a{background:#185b86;border-color:#185b86;color:white}.sheet-close{border:0;border-radius:50%;width:32px;height:32px;padding:0;font-size:20px;background:#f1f3f2}
+.show-on-map{font-size:13px;border-color:#cbd7d0;color:#28543e;padding:6px 11px;margin:4px 0}
+.map-frame.expanded{position:fixed;inset:0;z-index:10000;margin:0;height:100%;height:100dvh;border-radius:0;border:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+body.map-expanded{overflow:hidden}
+@media(max-width:760px){.map-frame{height:clamp(360px,61vh,550px);margin-inline:-7px}.map-tools{right:10px;top:10px}.place-sheet{padding:10px 12px}}
+@media(max-height:440px){.expanded .place-sheet{max-height:35vh;overflow:auto}.expanded .map-tools{grid-auto-flow:column}}
+</style></head><body><header><h1>♡ 우리달력♡</h1><span class="pill">🍴 맛집 추천</span></header><main><div class="panel"><h2>주변 맛집 찾기</h2><p>검색 반경 안에서 리뷰 100개 이상인 식당을 찾아요.</p><div class="controls"><button class="primary" id="gps">📍 내 위치 찾기</button><select id="country" aria-label="국가 선택"><option value="auto">국가 자동</option><option value="KR">🇰🇷 한국</option><option value="JP">🇯🇵 일본</option></select><select id="radius" aria-label="검색 반경"><option value="3000">3km</option><option value="5000">5km</option><option value="10000" selected>10km</option><option value="20000">20km</option><option value="30000">30km</option></select><select id="city" aria-label="검색 지역"><option data-region="KR" value="36.664781,127.375912">청주 옥산</option><option data-region="KR" value="36.3333,126.6128">보령</option><option data-region="JP" value="35.6762,139.6503">도쿄</option><option data-region="JP" value="43.0618,141.3545">삿포로</option><option data-region="JP" value="33.5902,130.4017">후쿠오카</option></select><button id="citygo">선택 지역 검색</button></div><div class="controls" id="recovery" hidden><button id="retry" type="button">주변 후보 다시 검색</button><a id="mapsearch" target="_blank" rel="noopener noreferrer">구글 지도에서 주변 식당 보기 ↗</a></div><button id="applyLive" type="button" hidden>입력을 마치고 검색 결과 보기</button><div id="mapFrame" class="map-frame" role="region" aria-label="주변 맛집 지도">
+  <div class="map-stage">
+    <div id="map" aria-label="식당 위치 지도"></div>
+    <button id="areaSearch" class="area-search" type="button" hidden>이 지역 검색</button>
+    <button id="showCandidates" class="map-candidates" type="button" aria-pressed="false" hidden>평가 전 후보 표시</button>
+    <div class="map-tools" id="mapTools" hidden>
+      <button id="expandMap" type="button" aria-label="지도 크게 보기" title="지도 크게 보기" aria-pressed="false"><span aria-hidden="true">⛶</span></button>
+      <button id="locateMap" type="button" aria-label="내 위치에서 검색" title="내 위치에서 검색"><span class="target-icon" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div id="placeSheet" class="place-sheet" aria-label="선택한 식당" hidden></div>
+  <div id="status" role="status"></div>
+</div><section aria-labelledby="list-title"><h2 id="list-title">맛집 목록</h2><p class="meta">출처별 리뷰 합계가 100건 이상이고 평가가 있는 식당을 최대 10곳 보여줘요. 네이버는 방문자 리뷰, 카카오는 별점 평가 건수를 사용해요.</p><details><summary>추천 점수 계산법</summary><p>확인된 출처의 5점 만점 별점을 출처마다 같은 비중으로 평균 내고 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 출처와 기준일이 표시된 기본 데이터에 이 기기에서 저장한 평가를 반영해요.</p></details><p role="status" id="notice"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div><details id="inputCandidates"><summary id="candidateTitle">평가 입력용 후보</summary><p>출처별로 식당과 지점을 확인하고 전체 리뷰 수와 평가를 입력하세요. 가까운 후보 20곳을 표시하며, 이름으로 다른 후보도 찾을 수 있어요.</p><label>후보 이름 검색 <input type="search" id="nameFilter"></label><div id="candidates"></div></details></section></div></main><script>
 const $ = id => document.getElementById(id);
 const platforms = {naver:'네이버', kakao:'카카오', google:'구글', tabelog:'타베로그'};
 const issues = {taste:'맛·음식 상태',service:'응대',clean:'위생',wait:'대기',value:'가격',other:'기타'};
@@ -56,11 +94,83 @@ try {
 const cache = new Map();
 let rows = [], generation = 0, center, region, controller;
 let map=null, markers=null, visiblePlaces=[];
+let selectedPlaceId=null;
+const pinMarkers=new Map();
+function resizeMap() {
+  if(map) requestAnimationFrame(()=>map.invalidateSize({pan:false}));
+}
+function setMapExpanded(expanded) {
+  const frame=$('mapFrame'), button=$('expandMap');
+  if(map){if(expanded)map.scrollWheelZoom.enable();else map.scrollWheelZoom.disable();}
+  frame.classList.toggle('expanded',expanded); document.body.classList.toggle('map-expanded',expanded);
+  button.setAttribute('aria-pressed',String(expanded));
+  button.title=expanded?'지도 작게 보기':'지도 크게 보기';button.setAttribute('aria-label',button.title);
+  resizeMap();
+}
+function showPlace(place,fromList=false) {
+  const previous=pinMarkers.get(selectedPlaceId);
+  if(previous) {
+    previous.getElement()?.classList.remove('selected');
+    previous.setZIndexOffset(previous.options.baseOffset);
+  }
+  selectedPlaceId=place?.id || null;
+  const sheet=$('placeSheet'); sheet.replaceChildren(); sheet.hidden=!place;
+  resizeMap();
+  if(!place) return;
+  const marker=pinMarkers.get(place.id);
+  if(marker){marker.getElement()?.classList.add('selected');marker.setZIndexOffset(1500);}
+  const heading=node('div',undefined,'sheet-heading'), close=node('button','×','sheet-close');
+  close.type='button';close.setAttribute('aria-label','식당 정보 닫기');
+  close.onclick=()=>{showPlace(null);marker?.getElement()?.focus();};
+  heading.append(node('h3',place.name),close);
+  const ratings=sources().map(key=>place.data[key]?.rating).filter(r=>r!=null);
+  const average=ratings.length?'평균 ★ '+(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(2):'평점 미확인';
+  sheet.append(heading,node('p',[average,'리뷰 '+place.reviewCount.toLocaleString('ko-KR')+'건',(place.distance/1000).toFixed(1)+'km'].join(' · ')));
+  if(place.address)sheet.append(node('p',place.address));
+  const actions=node('div',undefined,'sheet-actions'), directions=node('a','구글 지도 길찾기 ↗'), compare=node('button','리뷰 비교');
+  directions.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(place.lat+','+place.lon);
+  directions.target='_blank'; directions.rel='noopener noreferrer'; compare.type='button';
+  compare.onclick=()=>{
+    setMapExpanded(false);
+    const card=document.getElementById('restaurant-'+place.id);
+    if(card){if(card.closest('#inputCandidates')) $('inputCandidates').open=true;card.focus();card.scrollIntoView({block:'start'});}
+  };
+  actions.append(directions,compare);sheet.append(actions);
+  if(fromList) {
+    $('mapFrame').scrollIntoView({block:'center'});
+    map.setView([place.lat,place.lon],Math.max(map.getZoom(),15),{animate:false});
+    close.focus({preventScroll:true});
+  } else if(marker && !map.getBounds().pad(-0.18).contains(marker.getLatLng())) map.panTo(marker.getLatLng());
+}
 function drawMarkers() {
-  if(!map) return;
-  markers.clearLayers();
-  if(center) L.circleMarker(center,{radius:7,color:'#2875ed'}).addTo(markers).bindPopup('검색 기준 위치');
-  for(const place of visiblePlaces) L.marker([place.lat,place.lon]).addTo(markers).bindPopup(node('span',place.name));
+  if(!map)return;
+  markers.clearLayers();pinMarkers.clear();
+  const toggle=$('showCandidates'), candidatesOpen=$('inputCandidates').open;
+  toggle.hidden=!visiblePlaces.some(p=>!(p.reviewCount>=100 && p.score));
+  toggle.setAttribute('aria-pressed',String(candidatesOpen));
+  toggle.textContent=candidatesOpen?'평가 전 후보 숨기기':'평가 전 후보 표시';
+  if(center) L.circleMarker(center,{radius:7,color:'#fff',weight:3,fillColor:'#2377cc',fillOpacity:1}).addTo(markers).bindTooltip('검색 기준 위치');
+  for(const [i,place] of visiblePlaces.entries()) {
+    const ranked=place.reviewCount>=100 && place.score;
+    if(!ranked && !$('inputCandidates').open)continue;
+    const size=ranked?28:20, baseOffset=ranked?500-i:0;
+    const symbol=node('span'); symbol.append(node('span',undefined,'pin-shape'),node('span',ranked?String(i+1):'•','pin-rank'));
+    const icon=L.divIcon({className:'map-pin'+(ranked?'':' pending'),html:symbol,iconSize:[size,size+6],iconAnchor:[size/2,size+3]});
+    const marker=L.marker([place.lat,place.lon],{icon,title:place.name,baseOffset,zIndexOffset:baseOffset}).addTo(markers);
+    marker.getElement().setAttribute('aria-label',place.name+' 지도 핀');
+    marker.on('click',()=>showPlace(place));pinMarkers.set(place.id,marker);
+  }
+  if(selectedPlaceId)showPlace(visiblePlaces.find(p=>p.id===selectedPlaceId && pinMarkers.has(p.id)) || null);
+}
+function fitRadius() {
+  if(!map||!center)return;
+  const bounds=L.latLng(center).toBounds(Number($('radius').value)*2);
+  map.fitBounds(bounds,{padding:[10,10],maxZoom:15,animate:false});
+}
+function trackMapCenter() {
+  if(!map)return;
+  const point=map.getCenter();
+  $('areaSearch').hidden=!!center && map.distance(point,center)<80;
 }
 function loadMap() {
   const css=document.createElement('link');
@@ -69,10 +179,15 @@ function loadMap() {
   script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
   script.onload=()=>{
     $('map').textContent='';
-    map=L.map('map').setView(center || [36.664781,127.375912],center?13:12);
+    map=L.map('map',{zoomControl:false,scrollWheelZoom:false}).setView(center || [36.664781,127.375912],12);
+    L.control.zoom({position:'bottomright',zoomInTitle:'확대',zoomOutTitle:'축소'}).addTo(map);
+    $('mapTools').hidden=false;
+    map.on('moveend',trackMapCenter);
+    map.on('click',()=>{if(selectedPlaceId)showPlace(null);});
     markers=L.layerGroup().addTo(map);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
-    drawMarkers();
+    fitRadius();drawMarkers();trackMapCenter();
+    for(const button of document.querySelectorAll('.show-on-map'))button.hidden=false;
   };
   script.onerror=()=>{$('map').textContent='지도를 불러오지 못했어요. 아래 목록에서 식당을 확인하세요.';};
   document.head.append(script);
@@ -212,10 +327,13 @@ function render() {
   drawMarkers();
   for(const [i,row] of visiblePlaces.entries()) {
     const card=node('article',undefined,'item'), s=row.score;
+    card.id='restaurant-'+row.id;card.tabIndex=-1;
     card.append(node('h3',(qualifies(row)?(i+1)+'. ':'')+row.name),node('p',[row.type,(row.distance/1000).toFixed(1)+'km',row.address].filter(Boolean).join(' · '),'meta'));
     card.append(node('p','확인된 전체 리뷰 '+row.reviewCount+'개','meta'));
     card.append(node('strong',qualifies(row) ? '추천 '+s.value+'점' : (row.reviewCount>=100?'평가 입력 대기':'추천 제외 · 리뷰 100개 미확인')));
-    card.append(comparison(row,sources()));
+    const locate=node('button','지도에서 보기','show-on-map');
+    locate.type='button';locate.hidden=!map;locate.onclick=()=>showPlace(row,true);
+    card.append(locate,comparison(row,sources()));
     if(row.reviews) card.append(node('p','기본 자료 확인일 '+snapshotDate,'meta'));
     if(s) {
       const repeated=s.repeated.map(([k,n])=>issues[k]+' '+n+'건').join(', ');
@@ -299,10 +417,12 @@ function applyLive() {
   if(pendingRows) {rows=pendingRows;pendingRows=null;render();}
   $('applyLive').hidden=true;
 }
-async function search(lat,lon,area='') {
+async function search(lat,lon,area='',options={}) {
   const id=stop(), signal=controller.signal, radius=Number($('radius').value);
   center=[lat,lon];currentArea=area; pendingRows=null; $('applyLive').hidden=true;
-  rows=[]; map?.setView(center,13); $('notice').textContent='';
+  rows=[];showPlace(null);
+  if(!options.keepView)fitRadius();
+  $('areaSearch').hidden=true; $('notice').textContent='';
   $('recovery').hidden=true; $('mapsearch').href='https://www.google.com/maps/search/음식점/@'+lat+','+lon+',14z';
   $('status').textContent='주변 식당을 찾고 있어요…';render();
   const nation=await countryFor(lat,lon,signal);if(id!==generation)return;
@@ -312,6 +432,10 @@ async function search(lat,lon,area='') {
   rows=mergePlaces(builtIn,cached);render();
   const initial=rows.length;
   const label=(area || (region==='JP'?'일본':'한국'))+' · '+radius/1000+'km';
+  if(options.preview) {
+    $('status').textContent=label+' · 저장된 식당 '+initial+'곳';
+    return;
+  }
   $('status').textContent=label+(initial?' · 저장된 식당 '+initial+'곳 표시 중. 주변 후보를 더 찾고 있어요.':' · 주변 식당을 찾고 있어요…');
   const query='[out:json][timeout:14];nwr["amenity"="restaurant"]["name"](around:'+radius+','+lat+','+lon+');out center;';
   for(const provider of ['https://overpass-api.de/api/interpreter','photon','https://overpass.private.coffee/api/interpreter']) {
@@ -354,5 +478,24 @@ $('gps').onclick=()=>{
 for(const key of ['country','radius']) $(key).onchange=()=>{if(center)search(...center,currentArea);};
 
 $('nameFilter').oninput=render;
+$('inputCandidates').ontoggle=drawMarkers;
+$('showCandidates').onclick=()=>{$('inputCandidates').open=!$('inputCandidates').open;};
+$('expandMap').onclick=()=>{
+  const expanded=!$('mapFrame').classList.contains('expanded');
+  setMapExpanded(expanded);
+};
+$('locateMap').onclick=()=>$('gps').click();
+$('areaSearch').onclick=()=>{
+  if(!map)return;
+  const point=map.getCenter();
+  search(point.lat,point.lng,'지도 중심',{keepView:true});
+};
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && $('mapFrame').classList.contains('expanded')){
+    setMapExpanded(false);$('expandMap').focus();
+  }
+});
+const initialCity=$('city').selectedOptions[0];
+search(...initialCity.value.split(',').map(Number),initialCity.textContent,{preview:true});
 loadMap();
 </script></body></html>
