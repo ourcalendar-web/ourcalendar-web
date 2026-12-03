@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우리달력♡ 맛집</title><style>*{box-sizing:border-box}body{margin:0;background:#fff8fb;font-family:system-ui,'Noto Sans KR',sans-serif;color:#302932}header{background:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5dce6}h1{font-size:24px;margin:0;color:#df467c}main{max-width:1150px;margin:auto;padding:24px 16px}h2{margin:0 0 8px}p{color:#71636d}.panel{background:white;border:1px solid #f4dce6;border-radius:20px;padding:18px;box-shadow:0 5px 24px #eac4d421}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}button,select,input{font:inherit;border:1px solid #e8cbd7;border-radius:11px;background:white;padding:10px 12px}button{cursor:pointer}button.primary{background:#e94d86;color:white;border-color:#e94d86}button.active{background:#ffe0eb;color:#c52e68}input{min-width:160px;flex:1}.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}#map{height:490px;border-radius:14px;z-index:0}.list{height:490px;overflow:auto}.item{border-bottom:1px solid #f2e5ea;padding:12px 3px}.item b{display:block;margin-bottom:5px}.meta{font-size:13px;color:#756771}.links a{display:inline-block;margin:6px 8px 0 0;color:#c52e68;font-size:13px}#status{font-size:14px;color:#795a6b;min-height:22px}.pill{background:#ffe1ec;color:#b52e62;border-radius:50px;padding:7px 12px;font-size:13px}.note{font-size:13px;line-height:1.7;margin-top:14px}a{color:#b92d67}@media(max-width:760px){.layout{grid-template-columns:1fr}#map{height:330px}.list{height:auto;max-height:550px}header{padding:15px}h1{font-size:20px}}#map{height:310px}section{margin-top:24px}.item{padding:18px 0}.item h3{margin:0}.item p{margin:8px 0}.item strong{display:block;margin:8px 0;color:#a52655}details{padding:6px 0}summary{cursor:pointer;font-weight:600}details a{display:inline-block;margin:8px 0}.fields,fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}fieldset{margin:10px 0;border:1px solid #edd8e1;border-radius:10px}form label{display:grid;gap:4px;font-size:14px}form input{min-width:0;width:100%}.feedback{color:#a12643}#notice:empty{display:none}section{max-width:780px;margin-inline:auto}[hidden]{display:none!important}#recovery{align-items:center}.comparison{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.comparison caption{text-align:left;font-weight:600;padding:4px 0}.comparison th,.comparison td{border-bottom:1px solid #f2e5ea;padding:7px 4px;text-align:right}.comparison th:first-child{text-align:left}.comparison thead th{color:#756771;font-size:12px}.comparison a{display:inline-block;padding:3px 0}.comparison small{display:block;font-weight:400;color:#756771}
-.map-frame{position:relative;isolation:isolate;display:flex;flex-direction:column;height:clamp(420px,60vh,610px);margin:14px 0 0;border:1px solid #d5dcd6;border-radius:18px;background:#f4f6f3;overflow:hidden;color:#25342c}
+.region-search{max-width:630px}.region-search label{display:block;font-size:14px;font-weight:650;margin-bottom:4px}.region-search>div{display:flex;gap:6px;flex-wrap:wrap}.region-search input{flex:1;min-width:120px}.region-search button{color:#823956}.region-search p{margin:4px 0}.region-search p:empty{display:none}#regionChoices button{text-align:left}.meat-option{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;color:#49383f;cursor:pointer}.meat-option input{min-width:0;flex:none;width:19px;height:19px;margin:0;padding:0;accent-color:#b52661}.filter-summary{margin:4px 0 10px;font-size:14px;color:#5b424c}.map-frame{position:relative;isolation:isolate;display:flex;flex-direction:column;height:clamp(420px,60vh,610px);margin:14px 0 0;border:1px solid #d5dcd6;border-radius:18px;background:#f4f6f3;overflow:hidden;color:#25342c}
 .map-stage{position:relative;flex:1;min-height:0}.map-frame #map{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:#e6ede6;z-index:0}
 .map-frame #status{background:white;border-top:1px solid #e3e7e3;padding:7px 12px;font-size:12px;color:#49574e}
 .map-tools{position:absolute;right:12px;top:12px;display:grid;gap:8px}
@@ -30,7 +30,7 @@
 body.map-expanded{overflow:hidden}
 @media(max-width:760px){.map-frame{height:clamp(360px,61vh,550px);margin-inline:-7px}.map-tools{right:10px;top:10px}.place-sheet{padding:10px 12px}}
 @media(max-height:440px){.expanded .place-sheet{max-height:35vh;overflow:auto}.expanded .map-tools{grid-auto-flow:column}}
-</style></head><body><header><h1>♡ 우리달력♡</h1><span class="pill">🍴 맛집 추천</span></header><main><div class="panel"><h2>주변 맛집 찾기</h2><p>검색 반경 안에서 리뷰 100개 이상인 식당을 찾아요.</p><div class="controls"><button class="primary" id="gps">📍 내 위치 찾기</button><select id="country" aria-label="국가 선택"><option value="auto">국가 자동</option><option value="KR">🇰🇷 한국</option><option value="JP">🇯🇵 일본</option></select><select id="radius" aria-label="검색 반경"><option value="3000">3km</option><option value="5000">5km</option><option value="10000" selected>10km</option><option value="20000">20km</option><option value="30000">30km</option></select><select id="city" aria-label="검색 지역"><option data-region="KR" value="36.664781,127.375912">청주 옥산</option><option data-region="KR" value="36.3333,126.6128">보령</option><option data-region="JP" value="35.6762,139.6503">도쿄</option><option data-region="JP" value="43.0618,141.3545">삿포로</option><option data-region="JP" value="33.5902,130.4017">후쿠오카</option></select><button id="citygo">선택 지역 검색</button></div><div class="controls" id="recovery" hidden><button id="retry" type="button">주변 후보 다시 검색</button><a id="mapsearch" target="_blank" rel="noopener noreferrer">구글 지도에서 주변 식당 보기 ↗</a></div><button id="applyLive" type="button" hidden>입력을 마치고 검색 결과 보기</button><div id="mapFrame" class="map-frame" role="region" aria-label="주변 맛집 지도">
+</style></head><body><header><h1>♡ 우리달력♡</h1><span class="pill">🍴 맛집 추천</span></header><main><div class="panel"><h2>주변 맛집 찾기</h2><p>검색 반경 안에서 리뷰 100개 이상인 식당을 찾아요.</p><div class="controls"><button class="primary" id="gps">📍 내 위치 찾기</button><select id="country" aria-label="국가 선택"><option value="auto">국가 자동</option><option value="KR">🇰🇷 한국</option><option value="JP">🇯🇵 일본</option></select><select id="radius" aria-label="검색 반경"><option value="3000">3km</option><option value="5000">5km</option><option value="10000" selected>10km</option><option value="20000">20km</option><option value="30000">30km</option></select><select id="city" aria-label="검색 지역"><option data-region="KR" value="36.664781,127.375912">청주 옥산</option><option data-region="KR" value="36.3333,126.6128">보령</option><option data-region="JP" value="35.6762,139.6503">도쿄</option><option data-region="JP" value="43.0618,141.3545">삿포로</option><option data-region="JP" value="33.5902,130.4017">후쿠오카</option></select><label class="meat-option" title="삼겹살·갈비구이·야키니쿠 같은 고기구이 전문점"><input type="checkbox" id="includeMeat">고기집 포함</label><label class="meat-option"><input type="checkbox" id="guidesOnly"><span id="guideFilterName">블루리본 받은 곳만</span></label><select id="sortBy" aria-label="순위 기준"><option value="years" selected>선정 연도 수순</option><option value="level">최다 리본·최고 등급순</option><option value="score">추천 점수순</option></select><button id="citygo">선택 지역 검색</button></div><form id="regionSearch" class="region-search" role="search" aria-label="지역명 검색"><label for="regionQuery">지역명 검색</label><div><input id="regionQuery" type="search" required maxlength="100" placeholder="예: 청주 오송읍, 홍대, 도쿄 신주쿠" autocomplete="off"><button type="submit">지역 검색</button></div><p id="regionHint" role="status" class="meta"></p><div id="regionChoices"></div></form><div class="controls" id="recovery" hidden><button id="retry" type="button">주변 후보 다시 검색</button><a id="mapsearch" target="_blank" rel="noopener noreferrer">구글 지도에서 주변 식당 보기 ↗</a></div><button id="applyLive" type="button" hidden>입력을 마치고 검색 결과 보기</button><div id="mapFrame" class="map-frame" role="region" aria-label="주변 맛집 지도">
   <div class="map-stage">
     <div id="map" aria-label="식당 위치 지도"></div>
     <button id="areaSearch" class="area-search" type="button" hidden>이 지역 검색</button>
@@ -42,7 +42,7 @@ body.map-expanded{overflow:hidden}
   </div>
   <div id="placeSheet" class="place-sheet" aria-label="선택한 식당" hidden></div>
   <div id="status" role="status"></div>
-</div><section aria-labelledby="list-title"><h2 id="list-title">맛집 목록</h2><p class="meta">출처별 리뷰 합계가 100건 이상이고 평가가 있는 식당을 최대 10곳 보여줘요. 네이버는 방문자 리뷰, 카카오는 별점 평가 건수를 사용해요.</p><details><summary>추천 점수 계산법</summary><p>확인된 출처의 5점 만점 별점을 출처마다 같은 비중으로 평균 내고 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 출처와 기준일이 표시된 기본 데이터에 이 기기에서 저장한 평가를 반영해요. 한국 블루리본은 1·2·3개에 +2·4·6점, 일본 타베로그 백명점은 +2점, 타베로그 어워드 동·은·금상은 +2·4·6점이에요. 한 지점의 확인된 최고 등급 한 건만 더해 최대 106점이에요. 부정 후기 감점은 검토한 표본을 쓰고, 같은 출처에 직접 입력한 검토 건수가 있으면 그 집계를 우선해요.</p></details><a class="review-action" id="researchReviews" target="_blank" rel="noopener noreferrer" hidden>검색 결과의 최신 후기 검토 · ChatGPT 열기 ↗</a><p role="status" id="notice"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div><details id="inputCandidates"><summary id="candidateTitle">평가 입력용 후보</summary><p>출처별로 식당과 지점을 확인하고 전체 리뷰 수와 평가를 입력하세요. 가까운 후보 20곳을 표시하며, 이름으로 다른 후보도 찾을 수 있어요.</p><label>후보 이름 검색 <input type="search" id="nameFilter"></label><div id="candidates"></div></details></section></div></main><script>
+</div><section aria-labelledby="list-title"><h2 id="list-title">맛집 목록</h2><p class="meta">출처별 리뷰 합계가 100건 이상이고 평가가 있는 식당을 최대 20위까지 보여줘요. 네이버는 방문자 리뷰, 카카오는 별점 평가 건수를 사용해요.</p><details><summary>순위와 추천 점수 계산법</summary><p>기본 순위는 자료로 확인한 선정 연도 수로 정해요. 같은 해는 한 번만 세고, 횟수가 같으면 추천 점수, 거리순이에요. 확인된 연도만 집계해요. 한국은 블루리본, 일본은 타베로그 백명점·어워드를 사용해요.</p><p>확인된 출처의 5점 만점 별점을 출처마다 같은 비중으로 평균 내고 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 출처와 기준일이 표시된 기본 데이터에 이 기기에서 저장한 평가를 반영해요. 한국 블루리본은 1·2·3개에 +2·4·6점, 일본 타베로그 백명점은 +2점, 타베로그 어워드 동·은·금상은 +2·4·6점이에요. 한 지점의 확인된 최고 등급 한 건만 더해 최대 106점이에요. 부정 후기 감점은 검토한 표본을 쓰고, 같은 출처에 직접 입력한 검토 건수가 있으면 그 집계를 우선해요.</p></details><a class="review-action" id="researchReviews" target="_blank" rel="noopener noreferrer" hidden>검색 결과의 최신 후기 검토 · ChatGPT 열기 ↗</a><p role="status" id="notice"></p><p id="filterSummary" class="filter-summary" role="status"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div><details id="inputCandidates"><summary id="candidateTitle">평가 입력용 후보</summary><p>출처별로 식당과 지점을 확인하고 전체 리뷰 수와 평가를 입력하세요. 가까운 후보 20곳을 표시하며, 이름으로 다른 후보도 찾을 수 있어요.</p><label>후보 이름 검색 <input type="search" id="nameFilter"></label><div id="candidates"></div></details></section></div></main><script>
 const $ = id => document.getElementById(id);
 const platforms = {naver:'네이버', kakao:'카카오', google:'구글', tabelog:'타베로그'};
 const issues = {taste:'맛·음식 상태',service:'응대',clean:'위생',wait:'대기',value:'가격',other:'기타'};
@@ -50,6 +50,9 @@ const prefix = 'ourcalendar.reviews.v1.';
 // Verified on the public listing for the same branch. Exclude blog posts from the Korean totals.
 const snapshotDate = '2026-12-04';
 const catalog = [
+  {id:'naver/11887047',name:'남들갈비',type:'돼지갈비구이',address:'충북 청주시 서원구 청남로2133번길 8',lat:36.622782,lon:127.4875293,meatSpecialist:true,
+    guides:[{kind:'ribbon',year:2026,level:1,style:'guide-blue',label:'블루리본 1개 · 2026',url:'https://www.bluer.co.kr/search?query=%EB%82%A8%EB%93%A4%EA%B0%88%EB%B9%84&hourMin=0&hourMax=48'}],
+    reviews:{naver:{rating:4.33,published:198}}},
   {id:'naver/1020242907', name:'황국밥', type:'국밥', address:'충북 청주시 흥덕구 옥산면 옥산시내3길 3', lat:36.6649832, lon:127.3752075,
     reviews:{
       naver: {rating:4.99, published:180}, kakao: {rating:5.0, published:3, place:'1979859918'},
@@ -66,7 +69,7 @@ const catalog = [
       google: {rating:4.2, published:90, path:'짬뽕각+본점/data=!3m1!4b1!4m4!3m3!1s0x356527f550bf2c0d:0x5deb4d3abd9da743!16s%2Fg%2F11grv9yx0c!20s8Q89J86G%2B738'}
     }},
   {id:'naver/11718277', name:'대추나무집 본점', aliases:['대추나무집','대추나무집(본점)'], type:'짜글이', address:'충북 청주시 청원구 사천로18번길 5', lat:36.6772929, lon:127.4807,
-    guides:[{kind:'ribbon', level:1, style:'guide-blue', label:'블루리본 1개 · 2026', url:'https://www.bluer.co.kr/search?query=%EB%8C%80%EC%B6%94%EB%82%98%EB%AC%B4%EC%A7%91&hourMin=0&hourMax=48'}],
+    guides:[{kind:'ribbon', year:2026, level:1, style:'guide-blue', label:'블루리본 1개 · 2026', url:'https://www.bluer.co.kr/search?query=%EB%8C%80%EC%B6%94%EB%82%98%EB%AC%B4%EC%A7%91&hourMin=0&hourMax=48'}],
     reviews:{
       naver:{rating:null, published:743}, kakao:{rating:3.2, published:72, place:'21346457'},
       google:{rating:3.9, published:1011, path:'대추나무집(본점)/data=!4m5!3m4!1s0x3564d80fb8397805:0x7629058bb7f4995d!16s%2Fg%2F1tf26jd1!19sChIJBXg5uA_YZDURXZn0t4sFKXY!20s8Q89MFGJ%2BW96'}
@@ -82,7 +85,9 @@ const catalog = [
       google: {rating:2.5, published:2, path:'금강칼국수/data=!3m1!4b1!4m4!3m3!1s0x3570850041bb90eb:0x8d2926d25b5ed867!16s%2Fg%2F11p19rvxjm!20s8Q888G86%2BCQR'}
     }},
   {id:'tabelog/13125862', name:'우동 신', aliases:['うどん 慎','Udon Shin'], type:'우동', address:'東京都渋谷区代々木2-20-16', lat:35.6864949, lon:139.6970006,
-    guides:[{kind:'hyakumeiten', style:'guide-tabelog', label:'타베로그 백명점 · 우동 EAST 2024', url:'https://tabelog.com/tokyo/A1304/A130401/13125862/'}],
+    guides:[{kind:'hyakumeiten',year:2017,style:'guide-tabelog',label:'타베로그 백명점 · 우동 2017',url:'https://award.tabelog.com/hyakumeiten/udon/2017/'},{kind:'hyakumeiten',year:2018,style:'guide-tabelog',label:'타베로그 백명점 · 우동 2018',url:'https://award.tabelog.com/hyakumeiten/udon/2018/'},{kind:'hyakumeiten',year:2019,style:'guide-tabelog',label:'타베로그 백명점 · 우동 2019',url:'https://award.tabelog.com/hyakumeiten/udon/2019/'},{kind:'hyakumeiten',year:2020,style:'guide-tabelog',label:'타베로그 백명점 · 우동 TOKYO 2020',url:'https://award.tabelog.com/hyakumeiten/udon_tokyo/2020/'},
+      {kind:'hyakumeiten',year:2022,style:'guide-tabelog',label:'타베로그 백명점 · 우동 EAST 2022',url:'https://award.tabelog.com/hyakumeiten/udon_east/2022/'},
+      {kind:'hyakumeiten',year:2024, style:'guide-tabelog', label:'타베로그 백명점 · 우동 EAST 2024', url:'https://tabelog.com/tokyo/A1304/A130401/13125862/'}],
     reviews:{
       tabelog: {rating:3.67, published:2738, url:'https://tabelog.com/en/tokyo/A1304/A130401/13125862/'},
       google: {rating:3.9, published:5399, path:'우동+신/@35.686489,139.697001,17z/data=!3m1!4b1!4m6!3m5!1s0x60188cd1efa50001:0x4b21a07a78a71766!8m2!3d35.686489!4d139.697001!16s%2Fg%2F1tcxv71_'}
@@ -96,8 +101,31 @@ const catalog = [
     reviews:{
       tabelog: {rating:3.58, published:2882, url:'https://tabelog.com/en/fukuoka/A4001/A400103/40004980/'},
       google: {rating:4.3, published:8104, path:'신신라멘+텐진본점/@33.5927497,130.3968446,17z/data=!3m1!4b1!4m6!3m5!1s0x3541918ebfe75069:0x6950635bd344e25a!8m2!3d33.5927497!4d130.3968446!16s%2Fg%2F11c3k6mgc2'}
-    }}
+    }},
+  {"id":"naver/1669163302","name":"편편집 청주오송점","type":"샤브샤브","address":"충북 청주시 흥덕구 오송읍 오송생명3로 65-15","lat":36.6317045,"lon":127.3281634,"meatSpecialist":false,"reviews":{"naver":{"rating":4.93,"published":6308},"kakao":{"rating":4.9,"published":77,"place":"1097532523"}}},
+  {"id":"naver/1613241634","name":"엘도라도","type":"이탈리아 음식","address":"충북 청주시 흥덕구 오송읍 오송생명5로 166","lat":36.6323647,"lon":127.3300836,"meatSpecialist":false,"reviews":{"naver":{"rating":4.85,"published":2620},"kakao":{"rating":3.8,"published":65,"place":"197892957"}}},
+  {"id":"naver/1986295123","name":"스시로운","type":"초밥","address":"충북 청주시 흥덕구 오송읍 오송생명7로 146","lat":36.6203935,"lon":127.3160596,"meatSpecialist":false,"reviews":{"naver":{"rating":4.9,"published":1961},"kakao":{"rating":3.8,"published":22,"place":"1758699621"}}},
+  {"id":"naver/1823130185","name":"미카도스시 오송점","type":"초밥","address":"충북 청주시 흥덕구 오송읍 오송생명11로 48","lat":36.6193217,"lon":127.3161862,"meatSpecialist":false,"reviews":{"naver":{"rating":4.85,"published":3614},"kakao":{"rating":3.5,"published":13,"place":"162061917"}}},
+  {"id":"naver/1762612094","name":"하노이별 오송점","type":"쌀국수","address":"충북 청주시 흥덕구 오송읍 오송생명로 185","lat":36.6316309,"lon":127.3297877,"meatSpecialist":false,"reviews":{"naver":{"rating":4.93,"published":1414},"kakao":{"rating":4.9,"published":74,"place":"1041881132"}}},
+  {"id":"naver/2065560538","name":"백소정 오송점","type":"돈가스","address":"충북 청주시 흥덕구 오송읍 오송생명11로 46","lat":36.6186895,"lon":127.3166538,"meatSpecialist":false,"reviews":{"naver":{"rating":null,"published":3463},"kakao":{"rating":4.3,"published":7,"place":"1450644026"}}},
+  {"id":"naver/1727310006","name":"화평순대 청주오송본점","type":"순대국밥","address":"충북 청주시 흥덕구 오송읍 오송생명10로 105","lat":36.6237835,"lon":127.3099406,"meatSpecialist":false,"reviews":{"naver":{"rating":4.8,"published":1592},"kakao":{"rating":3.9,"published":17,"place":"425868940"}}},
+  {"id":"naver/1045358080","name":"행복한우동가게 청주오송점","type":"우동","address":"충북 청주시 흥덕구 오송읍 오송생명12로 41","lat":36.6209781,"lon":127.3192055,"meatSpecialist":false,"reviews":{"naver":{"rating":4.87,"published":1274},"kakao":{"rating":4.1,"published":9,"place":"1905527432"}}},
+  {"id":"naver/2034178965","name":"제주올래고기국수","type":"고기국수","address":"충북 청주시 흥덕구 오송읍 오송가락로 252","lat":36.6258772,"lon":127.3325772,"meatSpecialist":false,"reviews":{"naver":{"rating":null,"published":1022},"kakao":{"rating":5,"published":4,"place":"517694680"}}},
+  {"id":"naver/1315784158","name":"샤브마니아 오송레이크점","type":"샤브샤브","address":"충북 청주시 흥덕구 오송읍 연제1길 24-35","lat":36.6264649,"lon":127.3225712,"meatSpecialist":false,"reviews":{"naver":{"rating":4.84,"published":1457},"kakao":{"rating":4.4,"published":5,"place":"1276662910"},"google":{"rating":5,"published":1,"path":"샤브마니아 오송레이크점/data=!4m4!3m3!1s0x35652d001ef98587:0xb1591d4d5b85f1d3!16s%2Fg%2F11mkzx88_9"}}},
+  {"id":"naver/1320367892","name":"토속순대국밥","type":"순대국밥","address":"충북 청주시 흥덕구 오송읍 오송생명13로 3","lat":36.6205923,"lon":127.3233353,"meatSpecialist":false,"reviews":{"naver":{"rating":4.84,"published":708},"kakao":{"rating":3.3,"published":12,"place":"1939479513"}}},
+  {"id":"naver/1758675534","name":"밀밭칼국수 오송점","type":"칼국수","address":"충북 청주시 흥덕구 오송읍 오송4길 5","lat":36.6120534,"lon":127.3285595,"meatSpecialist":false,"reviews":{"naver":{"rating":4.86,"published":846},"kakao":{"rating":5,"published":2,"place":"475635323"}}},
+  {"id":"naver/2010296225","name":"형제쭈꾸미 오송점","type":"주꾸미볶음","address":"충북 청주시 흥덕구 오송읍 봉산2길 24-10","lat":36.6197159,"lon":127.318426,"meatSpecialist":false,"reviews":{"naver":{"rating":4.94,"published":709}}},
+  {"id":"naver/2097519469","name":"미인계 오송점","type":"닭볶음탕","address":"충북 청주시 흥덕구 오송읍 봉산2길 23-2 1동1층101호","lat":36.6204488,"lon":127.3179407,"meatSpecialist":false,"reviews":{"naver":{"rating":4.9,"published":791},"kakao":{"rating":4.7,"published":6,"place":"1494315069"}}},
+  {"id":"naver/1906472070","name":"장터순대국감자탕 오송점","type":"돼지국밥","address":"충북 청주시 흥덕구 오송읍 오송생명13로 75","lat":36.6246937,"lon":127.3177596,"meatSpecialist":false,"reviews":{"naver":{"rating":4.93,"published":450},"kakao":{"rating":3.3,"published":4,"place":"1150788795"}}},
+  {"id":"naver/2045379038","name":"오송짬뽕","type":"짬뽕","address":"충북 청주시 흥덕구 오송읍 정중3길 22-1","lat":36.6219691,"lon":127.3088388,"meatSpecialist":false,"reviews":{"naver":{"rating":null,"published":1438},"kakao":{"rating":4.1,"published":10,"place":"839173220"}}},
+  {"id":"naver/1106824135","name":"면장수 오송점","type":"국수","address":"충북 청주시 흥덕구 오송읍 오송생명11로 121","lat":36.6224156,"lon":127.3092299,"meatSpecialist":false,"reviews":{"naver":{"rating":4.88,"published":247},"google":{"rating":4.4,"published":7,"path":"면장수 오송점/data=!4m4!3m3!1s0x35652d92d2cafeed:0x87f01ce98d1a3ca1!16s%2Fg%2F11s9gbrwmw"}}},
+  {"id":"naver/1152256179","name":"중화요리 인하","type":"중식","address":"충북 청주시 흥덕구 오송읍 오송생명3로 143","lat":36.6252809,"lon":127.3246208,"meatSpecialist":false,"reviews":{"naver":{"rating":4.76,"published":256},"kakao":{"rating":4.2,"published":42,"place":"1375560141"}}},
+  {"id":"naver/36955722","name":"명장갈비 오송점","type":"갈비구이","address":"충북 청주시 흥덕구 오송읍 오송가락로 259","lat":36.6295246,"lon":127.33317,"meatSpecialist":true,"reviews":{"naver":{"rating":4.81,"published":1188},"google":{"rating":4.4,"published":122,"path":"명장갈비 오송점/data=!4m4!3m3!1s0x35652deea5ea4f85:0x4ef45754e928f450!16s%2Fg%2F11j4xmsz3y"}}},
+  {"id":"naver/1439472700","name":"벽돌곱창 오송점","type":"곱창구이","address":"충북 청주시 흥덕구 오송읍 오송생명12로 48 102호, 103호","lat":36.6216265,"lon":127.3189734,"meatSpecialist":true,"reviews":{"naver":{"rating":null,"published":3337},"kakao":{"rating":4.4,"published":10,"place":"954784519"}}},
+  {"id":"naver/34794293","name":"오송한우명가","type":"한우구이","address":"충북 청주시 흥덕구 오송읍 오송가락로 255-12","lat":36.6296085,"lon":127.3321065,"meatSpecialist":true,"reviews":{"naver":{"rating":null,"published":230},"google":{"rating":4.1,"published":87,"path":"오송한우명가/data=!4m4!3m3!1s0x35652c8d710cb13b:0xe3d72be3a9c5957e!16s%2Fg%2F11bbtlr0w6"}}}
 ];
+const rankLimit = 20;
+const includeMeatKey = 'ourcalendar.filters.includeMeat.v1';
 const placesKey = 'ourcalendar.places.v1';
 const dishPhotos = {
   "pork": {
@@ -162,11 +190,26 @@ const dishPhotos = {
     "license": "CC0",
     "path": "4/40/HakataFuryu_Tonkotsu-ramen.jpg",
     "width": 250
-  }
+  },
+  "shabu":{"dish":"샤브샤브","author":"Photograph by Don Ramey Logan","license":"by-sa/4.0","path":"f/fb/Shabu_Shabu_photo_Don_Ramey_Logan.jpg","width":250},
+  "pizza":{"dish":"마르게리타 피자","author":"Nicholas Gemini","license":"by-sa/4.0","path":"b/bd/Pizza_Margherita.jpg","width":250},
+  "sushi":{"dish":"초밥","author":"Douglas Perkins","license":"by/4.0","path":"a/af/Nigiri.jpg","width":250},
+  "pho":{"dish":"쌀국수","author":"Blue Lotus","license":"by/2.0","path":"e/e1/Pho_bo.jpg","width":250},
+  "soba":{"dish":"마제소바","author":"三浦123","license":"by-sa/3.0","path":"8/89/台湾まぜそば.jpg","width":250},
+  "sundae":{"dish":"순댓국","author":"국립국어원","license":"by-sa/2.0/kr","path":"2/2d/Sundae-guk.jpg","width":250},
+  "gogi":{"dish":"고기국수","author":"신동혁","license":"CC0","path":"b/b8/Gogi-guksu.jpg","width":250},
+  "jjuku":{"dish":"주꾸미볶음","author":"대경라이프","license":"by-sa/4.0","path":"e/ec/Jjukkumi-bokkeum.jpg","width":250},
+  "potato":{"dish":"감자전","author":"Opencage","license":"by-sa/2.5","path":"a/a2/Korean_potato_pancake-Gamjajeon-01.jpg","width":250},
+  "gamja":{"dish":"감자탕","author":"ProjectManhattan","license":"by-sa/3.0","path":"8/84/Gam_Ja_Tang_(Pork_Bone_Soup)_.jpg","width":250},
+  "pajeon":{"dish":"해물파전","author":"lazy fri13th","license":"by/2.0","path":"5/54/Haemul-pajeon.jpg","width":250},
+  "galbi":{"dish":"갈비구이","author":"뚱표아빠의 세상사는 이야기","license":"by/4.0","path":"5/56/Galbi-gui.jpg","width":250},
+  "grill":{"dish":"고기구이","author":"Mar del Este","license":"by-sa/4.0","path":"3/34/Korean_gui_grilled_bbq01.jpg","width":250},
+  "beef":{"dish":"소고기구이","author":"Oleg Yunakov","license":"by-sa/4.0","path":"9/90/Marbled_beef_cooking_on_a_Korean_barbecue_tabletop_grill.jpg","width":250}
 };
 // One entry per inspected diner review. Blank entries count only toward the inspected sample.
 // Navigation uses stable branch listings when individual visitor links are unavailable.
 const diningReviews = {
+  'naver/11887047':{photo:'galbi',platform:'naver',entries:[{menu:'돼지갈비',combo:'갈비와 흰밥'},{menu:'연탄구이'},{menu:'돼지갈비',tip:'연탄불에 구운 갈비를 먹은 뒤 동치미국수로 마무리한 후기가 있어요.'}]},
   'naver/1020242907':{photo:'pork', platform:'naver', entries:[
     {}, {}, {menu:'모듬국밥'}, {combo:'국밥에 깍두기'}, {menu:'머리국밥'}, {tip:'매운맛을 원하면 따로 나온 청양고추를 조금씩 넣어 보세요.'}
   ]},
@@ -202,7 +245,28 @@ const diningReviews = {
   'tabelog/40004980':{photo:'ramen', platform:'tabelog', entries:[
     {menu:'아지타마 라멘',url:'https://tabelog.com/fukuoka/A4001/A400103/40004980/dtlrvwlst/B487713511/'},
     {tip:'국물을 먼저 맛본 뒤 테이블의 붉은 생강절임을 더하면 뒷맛이 산뜻해진다는 후기가 있어요.',url:'https://tabelog.com/fukuoka/A4001/A400103/40004980/dtlrvwlst/B447079611/'}
-  ]}
+  ]},
+  "naver/1669163302":{"photo":"shabu","platform":"naver","entries":[{"menu":"샤브샤브","combo":"편백찜과 샤브샤브"},{"menu":"편백찜","tip":"해물 육수에 칼국수를 넣어 마무리한 후기가 있어요."}]},
+  "naver/1613241634":{"photo":"pizza","platform":"naver","entries":[{"menu":"수제 자몽차"},{"menu":"마르게리타 피자","combo":"돈가스와 마르게리타 피자"}]},
+  "naver/1986295123":{"photo":"sushi","platform":"naver","entries":[{"menu":"회전초밥"},{"menu":"새우초밥","tip":"원하는 초밥이 레일에 없을 때 따로 주문한 후기가 있어요."}]},
+  "naver/1823130185":{"photo":"sushi","platform":"naver","entries":[{"menu":"고기초밥","combo":"고기초밥과 묵은지"},{"menu":"광어초밥","tip":"광어 맛을 느끼려고 간장을 찍기 전에 먼저 맛본 후기가 있어요."}]},
+  "naver/1762612094":{"photo":"pho","platform":"naver","entries":[{"menu":"쌀국수","combo":"쌀국수와 볶음밥"},{"menu":"양지차돌박이 쌀국수","tip":"얼큰한 국물을 좋아한 방문객은 매운맛으로 주문했어요."}]},
+  "naver/2065560538":{"photo":"soba","platform":"naver","entries":[{"menu":"마제소바"}]},
+  "naver/1727310006":{"photo":"sundae","platform":"naver","entries":[{"menu":"순대"},{"menu":"파채순대","tip":"얼큰한 국밥은 국물을 먼저 맛보고 입맛에 맞게 간해 보세요."}]},
+  "naver/1045358080":{"photo":"udon","platform":"naver","entries":[{"menu":"우동","combo":"우동과 돈가스"},{"menu":"김치우동"}]},
+  "naver/2034178965":{"photo":"gogi","platform":"naver","entries":[{"menu":"고기국수","tip":"고기 한 점을 면과 함께 먹는 조합을 추천한 후기가 있어요."},{"menu":"고기국수"}]},
+  "naver/1315784158":{"photo":"shabu","platform":"naver","entries":[{"menu":"샤브샤브"},{"menu":"샤브샤브"}]},
+  "naver/1320367892":{"photo":"sundae","platform":"naver","entries":[{"combo":"고기와 부추무침·무생채"},{"menu":"곱창전골","tip":"맵기를 조절해 주문했다는 후기가 있어요."}]},
+  "naver/1758675534":{"photo":"clam","platform":"naver","entries":[{"menu":"바지락칼국수","combo":"칼국수와 수육"},{"menu":"바지락칼국수"}]},
+  "naver/2010296225":{"photo":"jjuku","platform":"naver","entries":[{"menu":"직화 주꾸미","combo":"매운 주꾸미와 달걀프라이·김치전"}]},
+  "naver/2097519469":{"photo":"potato","platform":"naver","entries":[{"menu":"감자전"},{"menu":"감자전","combo":"곱도리탕과 감자전"}]},
+  "naver/1906472070":{"photo":"gamja","platform":"naver","entries":[{"menu":"뼈다귀해장국"},{"menu":"뼈다귀해장국"}]},
+  "naver/2045379038":{"photo":"jjam","platform":"naver","entries":[{"menu":"짬뽕"},{"menu":"짬뽕","combo":"짬뽕과 튀김만두·멘보샤"}]},
+  "naver/1106824135":{"photo":"pajeon","platform":"naver","entries":[{"menu":"우렁쌈밥","combo":"우렁쌈밥과 해물파전"}]},
+  "naver/1152256179":{"photo":"jjam","platform":"naver","entries":[{"menu":"짜장면"},{"menu":"동죽짬뽕","combo":"동죽짬뽕과 탕수육"}]},
+  "naver/36955722":{"photo":"galbi","platform":"naver","entries":[{"menu":"돼지갈비","tip":"숯불에 구운 갈비를 비빔냉면과 한입에 먹어 보세요."}]},
+  "naver/1439472700":{"photo":"grill","platform":"naver","entries":[{"menu":"곱창구이","combo":"곱창과 순두부찌개"},{"menu":"곱창구이"}]},
+  "naver/34794293":{"photo":"beef","platform":"naver","entries":[{"menu":"소고기구이"},{"menu":"소고기구이","combo":"구운 소고기와 밑반찬"}]}
 };
 let recent = [];
 try {
@@ -211,6 +275,7 @@ try {
 } catch {}
 const cache = new Map();
 let rows = [], generation = 0, center, region, controller;
+let areaRegion=null;
 let map=null, markers=null, visiblePlaces=[];
 let selectedPlaceId=null;
 const pinMarkers=new Map();
@@ -244,7 +309,7 @@ function showPlace(place,fromList=false) {
   const ratings=sources().map(key=>place.data[key]?.rating).filter(r=>r!=null);
   const average=ratings.length?'평균 ★ '+(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(2):'평점 미확인';
   sheet.append(heading,node('p',[average,'리뷰 '+place.reviewCount.toLocaleString('ko-KR')+'건',(place.distance/1000).toFixed(1)+'km'].join(' · ')));
-  if(place.guide) sheet.append(guideLink(place));
+  appendGuide(sheet,place);
   if(place.score && place.reviewCount>=100) sheet.append(node('p','추천 '+place.score.value+'점'+(place.score.bonus?' · 가이드 +'+place.score.bonus+'점':'')));
   const menus=mostMentioned(Object.values(place.sample || {}).flat(),'menu');
   if(menus.length) sheet.append(node('p','후기 추천 메뉴 · '+menus.filter(x=>x[1]===menus[0][1]).slice(0,3).map(x=>x[0]).join(', ')));
@@ -572,23 +637,64 @@ function editor(row,key,data) {
   };
   return panel;
 }
+const grillCuisine = /^(?:bbq|barbe?cue|barbecue_grill|korean_(?:bbq|barbe?cue)|samgyeopsal|galbi|bulgogi|yakiniku|yakitori|jingisukan|horumon|steak_?house|steak|churrascaria|고기(?:구이|요리|집)|육류[·,]?고기요리|육류구이|소고기구이|돼지고기구이|오리고기구이|정육식당|양고기|소고기[·,]한우|焼肉|焼き肉|焼鳥|焼き鳥)$/i;
+function isMeatRestaurant(row) {
+  if(typeof row.meatSpecialist==='boolean') return row.meatSpecialist;
+  const cuisine=(row.type || '').normalize('NFKC').toLowerCase();
+  if(cuisine.split(/[;/|>]/).some(tag=>grillCuisine.test(tag.trim().replace(/[ -]+/g,'_')))) return true;
+  const label=[row.name,...(row.aliases||[]),row.localName,cuisine].filter(Boolean).join(' ').normalize('NFKC').toLowerCase();
+  const compact=label.replace(/\s+/g,'');
+  return /삼겹살|오겹살|목살구이|돼지구이|돼지고기구이|통돼지구이|숯불닭갈비|닭갈비|숯불갈비|갈비구이|소갈비살|한우구이|한우명가|한우마을|정육식당|고깃집|고기집|고기구이|양꼬치|양갈비|곱창구이|막창구이|야키니쿠|야키토리|징기스칸|스테이크하우스|焼き?肉|焼き?鳥|ジンギスカン|ステーキハウス/.test(compact)
+    || /(?:돼지|한우|소|수제)갈비(?!탕|찜|국수|만두|전골)/.test(compact)
+    || /(?:^|[^a-z])(?:korean[ _-]*bbq|bbq|barbe?cue|yakiniku|yakitori|steak[ -]?house)(?:$|[^a-z])/.test(label);
+}
+function guideRecord(row, country) {
+  const valid=(row.guides || []).filter(g=>Number.isInteger(g.year) && guideBonus(g)>0 &&
+    (country==='JP'?['hyakumeiten','tabelog-award'].includes(g.kind):g.kind==='ribbon'));
+  const byYear=new Map();
+  for(const g of valid) {
+    const other=byYear.get(g.year);
+    if(!other || guideBonus(g)>guideBonus(other)) byYear.set(g.year,g);
+  }
+  const editions=[...byYear.values()].sort((a,b)=>b.year-a.year);
+  const guide=editions.reduce((best,g)=>guideBonus(g)>guideBonus(best)?g:best,null);
+  return {guide,editions};
+}
+function appendGuide(parent,row) {
+  if(!row.guide) return;
+  parent.append(guideLink(row));
+  const history=node('details');history.append(node('summary','선정 연도 '+row.editions.length+'회 확인'));
+  for(const award of row.editions) {
+    const line=node('div');line.append(externalLink(award.label+' ↗',award.url));history.append(line);
+  }
+  parent.append(history);
+}
 function render() {
   const list=$('results'); list.replaceChildren();
   const candidates=$('candidates'); candidates.replaceChildren();
-  const ranked=rows.map(row=>{
+  const includeMeat=$('includeMeat').checked, guideOnly=$('guidesOnly').checked, sort=$('sortBy').value;
+  const guideName=region==='JP'?'타베로그 선정점':'블루리본 받은 곳';
+  $('guideFilterName').textContent=guideName+'만';
+  const filtered=includeMeat?rows:rows.filter(row=>!isMeatRestaurant(row));
+  const ranked=filtered.map(row=>{
     const data=combinedEvidence(row), keys=sources(), sample=reviewedSample(row);
     const curated=diningReviews[row.id], assessed=curated?{[curated.platform]:curated.entries}:{};
-    const guide=(row.guides || []).reduce((best,next)=>guideBonus(next)>guideBonus(best)?next:best,null);
-    return {...row,data,sample,guide,score:score(data,keys,assessed,guide),reviewCount:keys.reduce((sum,k)=>sum+(data[k]?.published||0),0)};
-  }).sort((a,b)=>(b.score?.value??-1)-(a.score?.value??-1)||a.distance-b.distance);
+    const {guide,editions}=guideRecord(row,region);
+    return {...row,data,sample,guide,editions,score:score(data,keys,assessed,guide),reviewCount:keys.reduce((sum,k)=>sum+(data[k]?.published||0),0)};
+  }).filter(row=>!guideOnly || row.editions.length).sort((a,b)=>{
+    const guideOrder=sort==='years'?b.editions.length-a.editions.length:sort==='level'?guideBonus(b.guide)-guideBonus(a.guide):0;
+    return guideOrder || (b.score?.value??-1)-(a.score?.value??-1) || a.distance-b.distance;
+  });
   const qualifies=row=>row.reviewCount>=100 && row.score;
-  const recommended=ranked.filter(qualifies).slice(0,10);
+  const eligible=ranked.filter(qualifies);
+  const recommended=eligible.slice(0,rankLimit);
+  $('filterSummary').textContent=(includeMeat?'고기집 포함':'고기집 제외')+(guideOnly?' · '+guideName+'만':'')+' · 추천 '+recommended.length+'곳'+(eligible.length>rankLimit?' / 조건 충족 '+eligible.length+'곳':'');
   const pending=ranked.filter(row=>!qualifies(row)).sort((a,b)=>a.distance-b.distance);
   const query=$('nameFilter').value.trim().toLowerCase();
   const matching=pending.filter(row=>row.name.toLowerCase().includes(query));
   $('candidateTitle').textContent='평가 입력용 후보 ('+pending.length+'곳)';
-  if(!recommended.length) list.append(node('p','전체 리뷰 100개 이상과 평가가 확인된 식당이 아직 없어요.'));
-  const research=$('researchReviews'), targets=recommended.length?recommended:matching.slice(0,10);
+  if(!recommended.length) list.append(node('p','현재 필터에서 전체 리뷰 100개 이상과 평가가 확인된 식당이 없어요.'));
+  const research=$('researchReviews'), targets=recommended.length?recommended:matching.slice(0,rankLimit);
   research.hidden=!targets.length;
   if(targets.length) {
     research.textContent=(recommended.length?'추천 식당':'가까운 후보')+' '+targets.length+'곳 최신 후기 검토 · ChatGPT 열기 ↗';
@@ -609,7 +715,7 @@ function render() {
       else heading.append(externalLink('사진 찾아보기 ↗',searchLink(region==='JP'?'tabelog':'naver',row),'review-action'));
     }
     card.append(heading,node('p',[row.type,(row.distance/1000).toFixed(1)+'km',row.address].filter(Boolean).join(' · '),'meta'));
-    if(row.guide) card.append(guideLink(row));
+    appendGuide(card,row);
     card.append(node('p','확인된 전체 리뷰 '+row.reviewCount+'개','meta'));
     card.append(node('strong',qualifies(row) ? '추천 '+s.value+'점' : (row.reviewCount>=100?'평가 입력 대기':'추천 제외 · 리뷰 100개 미확인')));
     const locate=node('button','지도에서 보기','show-on-map');
@@ -670,7 +776,10 @@ function mergePlaces(builtIn, places) {
   const norm=name=>name.normalize('NFKC').toLowerCase().replace(/[\s-]/g,'');
   for(const place of places) {
     const match=builtIn.find(p=>[p.name,...(p.aliases||[])].some(n=>norm(n)===norm(place.name)) && distance(p.lat,p.lon,[place.lat,place.lon])<120);
-    if(match) merged.get(match.id).previousId=place.id;
+    if(match) {
+      const saved=merged.get(match.id);saved.previousId=place.id;
+      if(saved.meatSpecialist==null && isMeatRestaurant(place)) saved.meatSpecialist=true;
+    }
     else if(!merged.has(place.id)) merged.set(place.id,place);
   }
   return [...merged.values()];
@@ -690,7 +799,7 @@ async function fetchPlaces(provider, query, lat, lon, radius, signal) {
       const p=feature.properties || {}, coords=feature.geometry?.coordinates;
       if(!osmType[p.osm_type]||!p.osm_id||p.osm_key!=='amenity'||p.osm_value!=='restaurant'||!Array.isArray(coords))return [];
       return [{type:osmType[p.osm_type],id:p.osm_id,lat:coords[1],lon:coords[0],
-        tags:{name:p.name,'addr:city':p.city,'addr:street':p.street,'addr:housenumber':p.housenumber}}];
+        tags:{name:p.name,cuisine:p.cuisine||p.extra?.cuisine,'addr:city':p.city,'addr:street':p.street,'addr:housenumber':p.housenumber}}];
     });
   }
   const json=await fetchJSON(provider+'?data='+encodeURIComponent(query),signal,18000);
@@ -703,15 +812,16 @@ function applyLive() {
   $('applyLive').hidden=true;
 }
 async function search(lat,lon,area='',options={}) {
+  cancelRegionLookup();
   const id=stop(), signal=controller.signal, radius=Number($('radius').value);
-  center=[lat,lon];currentArea=area; pendingRows=null; $('applyLive').hidden=true;
+  center=[lat,lon];currentArea=area;areaRegion=options.region || null;pendingRows=null; $('applyLive').hidden=true;
   rows=[];showPlace(null);
   if(!options.keepView)fitRadius();
   $('areaSearch').hidden=true; $('notice').textContent='';
   $('recovery').hidden=true; $('mapsearch').href='https://www.google.com/maps/search/음식점/@'+lat+','+lon+',14z';
   $('status').textContent='주변 식당을 찾고 있어요…';render();
-  const nation=await countryFor(lat,lon,signal);if(id!==generation)return;
-  region=nation;
+  const nation=options.region || await countryFor(lat,lon,signal);if(id!==generation)return;
+  region=nation;areaRegion=nation;
   const builtIn=nearby(catalog.filter(p=>p.id.startsWith(nation==='JP'?'tabelog/':'naver/')),radius);
   const cached=nearby(recent.filter(g=>g.region===nation).flatMap(g=>g.places),radius);
   rows=mergePlaces(builtIn,cached);render();
@@ -734,7 +844,7 @@ async function search(lat,lon,area='',options={}) {
         const d=distance(y,z), key=name+'|'+y.toFixed(4)+'|'+z.toFixed(4);
         if(d>radius||seen.has(key))continue;
         seen.add(key);
-        places.push({id:item.type+'/'+item.id,name,lat:y,lon:z,distance:d,type:t.cuisine||'음식점',area,
+        places.push({id:item.type+'/'+item.id,name,localName:t.name,lat:y,lon:z,distance:d,type:t.cuisine||'음식점',area,
           address:t['addr:full']||[t['addr:city'],t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' ')});
       }
       if(provider==='photon' && !places.length)continue;
@@ -751,17 +861,122 @@ async function search(lat,lon,area='',options={}) {
   $('status').textContent=label+(initial?' · 실시간 검색이 지연되어 저장된 식당 '+initial+'곳을 표시해요.':' · 실시간 검색이 지연되고 있어요. 이 반경에 저장된 식당은 없어요.');
   $('recovery').hidden=false;
 }
-$('retry').onclick=()=>{if(center)search(...center,currentArea);};
+let regionLookup=null;
+const placeSearchCache=new Map();
+function cancelRegionLookup() {
+  regionLookup?.abort();regionLookup=null;
+  $('regionChoices').replaceChildren();$('regionHint').textContent='';
+}
+function useRegion(place) {
+  const city=$('city'), value=place.lat+','+place.lon;
+  let option=Array.from(city.options).find(o=>o.value===value);
+  if(!option) {
+    option=node('option',place.label);option.value=value;option.dataset.region=place.region;city.append(option);
+  }
+  city.value=value;
+  $('regionQuery').value=place.label;
+  search(place.lat,place.lon,place.label,{region:place.region});
+}
+function regionMatches(query,country) {
+  const text=query.toLowerCase().replace(/\s+/g,'');
+  const aliases={'청주옥산':['옥산면','청주시흥덕구옥산면','청주옥산면'],'보령':['보령시'],'도쿄':['東京','東京市','tokyo'],'삿포로':['札幌','札幌市','sapporo'],'후쿠오카':['福岡','福岡市','fukuoka']};
+  return Array.from($('city').options).filter(o=> {
+    const name=o.textContent.toLowerCase().replace(/\s+/g,'');
+    return (country==='auto'||country===o.dataset.region) && (name===text || aliases[name]?.includes(text));
+  }).map(o=>{const [lat,lon]=o.value.split(',').map(Number);return {lat,lon,label:o.textContent,region:o.dataset.region};});
+}
+async function findRegions(query,country,signal) {
+  const known=regionMatches(query,country);
+  if(known.length) return known;
+  const compact=query.trim().replace(/\s+/g,'');
+  if(country!=='JP' && ['오송','오송읍','청주오송','청주오송읍','청주시흥덕구오송읍'].includes(compact)) {
+    const places=catalog.filter(p=>p.address.includes('흥덕구 오송읍'));
+    if(places.length) return [{region:'KR',label:'청주 오송읍 (식당가 중심)',lat:places.reduce((s,p)=>s+p.lat,0)/places.length,lon:places.reduce((s,p)=>s+p.lon,0)/places.length}];
+  }
+  const cacheKey=country+'|'+query.trim().toLowerCase();
+  if(placeSearchCache.has(cacheKey)) return placeSearchCache.get(cacheKey);
+  const codes=country==='auto'?'kr,jp':country.toLowerCase();
+  let matches=[], answered=false;
+  try {
+    const params=new URLSearchParams({q:query,format:'jsonv2',addressdetails:'1',countrycodes:codes,limit:'6','accept-language':'ko,ja,en'});
+    const found=await fetchJSON('https://nominatim.openstreetmap.org/search?'+params,signal,5500);
+    if(Array.isArray(found)) {
+      answered=true;
+      matches=found.map(p=>({lat:Number(p.lat),lon:Number(p.lon),region:p.address?.country_code?.toUpperCase(),label:p.display_name}));
+    }
+  } catch {if(signal.aborted)return [];}
+  if(!matches.length) {
+    try {
+      const params=new URLSearchParams({name:query,language:'ko',count:'10',format:'json'});
+      if(country!=='auto')params.set('countryCode',country);
+      const data=await fetchJSON('https://geocoding-api.open-meteo.com/v1/search?'+params,signal,5500);
+      answered=true;
+      matches=(data.results || []).map(p=>({lat:p.latitude,lon:p.longitude,region:p.country_code,label:[p.name,p.admin2,p.admin1,p.country].filter(Boolean).join(', ')}));
+    } catch {if(signal.aborted)return [];}
+  }
+  if(!answered)throw Error('location lookup unavailable');
+  const unique=new Map();
+  for(const p of matches) if(['KR','JP'].includes(p.region) && (country==='auto'||p.region===country) && p.label && Number.isFinite(p.lat) && Number.isFinite(p.lon))
+    unique.set(p.lat.toFixed(3)+','+p.lon.toFixed(3),p);
+  const results=[...unique.values()].slice(0,6);
+  if(results.length)placeSearchCache.set(cacheKey,results);
+  return results;
+}
+$('regionQuery').oninput=cancelRegionLookup;
+$('regionSearch').onsubmit=async e=>{
+  e.preventDefault();cancelRegionLookup();
+  const query=$('regionQuery').value.trim();if(!query)return;
+  const request=new AbortController();regionLookup=request;$('regionHint').textContent='지역을 찾고 있어요…';
+  try {
+    const choices=await findRegions(query,$('country').value,request.signal);
+    if(regionLookup!==request)return;
+    if(choices.length===1){useRegion(choices[0]);return;}
+    $('regionHint').textContent=choices.length?'검색할 지역을 선택하세요.':'일치하는 지역이 없어요. 시·구 이름을 함께 입력해 보세요.';
+    for(const place of choices) {
+      const button=node('button',place.label);button.type='button';button.onclick=()=>useRegion(place);$('regionChoices').append(button);
+    }
+  } catch {if(regionLookup===request)$('regionHint').textContent='지역 검색에 연결하지 못했어요. 다시 검색하거나 위 목록에서 지역을 선택해 주세요.';}
+};
+$('retry').onclick=()=>{if(center)search(...center,currentArea,{region:areaRegion});};
 $('applyLive').onclick=applyLive;
-function citySearch(){const option=$('city').selectedOptions[0];search(...option.value.split(',').map(Number),option.textContent);}
+function citySearch(){
+  const option=$('city').selectedOptions[0];
+  if($('country').value!=='auto')$('country').value=option.dataset.region;
+  $('regionQuery').value=option.textContent;
+  search(...option.value.split(',').map(Number),option.textContent,{region:option.dataset.region});
+}
 $('citygo').onclick=citySearch;
 $('gps').onclick=()=>{
+  cancelRegionLookup();
   const id=stop();$('status').textContent='현재 위치를 확인하고 있어요…';
   if(!navigator.geolocation){$('status').textContent='지역을 선택해 검색해 주세요.';return;}
   navigator.geolocation.getCurrentPosition(p=>{if(id===generation)search(p.coords.latitude,p.coords.longitude);},()=>{if(id===generation)$('status').textContent='위치를 확인할 수 없어요. 지역을 선택해 주세요.';},{timeout:12000});
 };
-for(const key of ['country','radius']) $(key).onchange=()=>{if(center)search(...center,currentArea);};
+$('radius').onchange=()=>{if(center)search(...center,currentArea,{region:areaRegion});};
+$('country').onchange=()=>{
+  cancelRegionLookup();
+  const country=$('country').value;
+  if(country!=='auto' && country!==areaRegion) {
+    const target=Array.from($('city').options).find(o=>o.dataset.region===country);
+    if(target){$('city').value=target.value;citySearch();return;}
+  }
+  if(center)search(...center,currentArea,{region:areaRegion});
+};
 
+try {
+  $('guidesOnly').checked=localStorage.getItem('ourcalendar.filters.guidesOnly')==='true';
+  const pref=localStorage.getItem('ourcalendar.filters.sortBy');
+  $('sortBy').value=['years','level','score'].includes(pref)?pref:'years';
+} catch {}
+for(const id of ['guidesOnly','sortBy']) $(id).onchange=()=>{
+  try { localStorage.setItem('ourcalendar.filters.'+id,id==='sortBy'?$(id).value:String($(id).checked)); } catch {}
+  render();
+};
+try { $('includeMeat').checked=localStorage.getItem(includeMeatKey)==='true'; } catch {}
+$('includeMeat').onchange=()=>{
+  try {localStorage.setItem(includeMeatKey,String($('includeMeat').checked));} catch {}
+  render();
+};
 $('nameFilter').oninput=render;
 $('inputCandidates').ontoggle=drawMarkers;
 $('showCandidates').onclick=()=>{$('inputCandidates').open=!$('inputCandidates').open;};
