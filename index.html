@@ -20,6 +20,12 @@
 .sheet-heading h3{margin:0;font-size:18px}.place-sheet p{margin:4px 0;font-size:13px;color:#4c5d54}.sheet-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.sheet-actions a,.sheet-actions button{font:600 13px/1.3 system-ui;border-radius:24px;padding:9px 14px;text-decoration:none;border:1px solid #ccd6d2;background:white;color:#244a59}
 .sheet-actions a{background:#185b86;border-color:#185b86;color:white}.sheet-close{border:0;border-radius:50%;width:32px;height:32px;padding:0;font-size:20px;background:#f1f3f2}
 .show-on-map{font-size:13px;border-color:#cbd7d0;color:#28543e;padding:6px 11px;margin:4px 0}
+.guide-blue{--guide-ink:#145199;--guide-bg:#eaf3ff}.guide-tabelog{--guide-ink:#834610;--guide-bg:#fff1dd}
+.guide-link{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin:4px 0;background:var(--guide-bg);color:var(--guide-ink);border-radius:7px;font:650 13px/1.45 system-ui;text-decoration:none}.guide-link:hover,.guide-link:focus-visible{text-decoration:underline}
+.guide-link::before,.pin-guide{content:"";display:inline-block;background:var(--guide-ink);width:10px;height:14px;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+.pin-guide{position:absolute;right:-5px;top:-5px;height:15px;width:12px;pointer-events:none}
+.rank-title{display:flex;align-items:center;gap:12px;min-height:32px}.rank-title h3{flex:1;min-width:0}.dish-photo{flex:none;position:relative;width:83px;height:72px;overflow:hidden;border:1px solid #eadde0;border-radius:10px;background:#faf6f3;color:#695451;text-decoration:none}.dish-photo img{display:block;width:100%;height:100%;object-fit:cover}.dish-photo span{position:absolute;bottom:0;left:0;right:0;text-align:center;color:white;background:#000a;font:600 10px/1.65 system-ui}.dish-photo.unavailable{display:grid;place-items:center;text-align:center;font-size:12px}
+.dining-notes{margin:9px 0 12px;padding:10px 13px;background:#faf6f1;border-radius:10px}.dining-notes h4{margin:0 0 6px;font-size:14px}.dining-notes dl{display:grid;grid-template-columns:auto 1fr;margin:0;column-gap:12px;row-gap:5px;font-size:14px}.dining-notes dt{color:#654d38;font-weight:600}.dining-notes dd{margin:0;overflow-wrap:anywhere}.dining-notes footer,.photo-credit{margin-top:7px;font-size:12px;color:#715e50}.dining-notes a,.photo-credit a{color:inherit}.review-action{display:inline-block;padding:7px 0;font-size:14px}
 .map-frame.expanded{position:fixed;inset:0;z-index:10000;margin:0;height:100%;height:100dvh;border-radius:0;border:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 body.map-expanded{overflow:hidden}
 @media(max-width:760px){.map-frame{height:clamp(360px,61vh,550px);margin-inline:-7px}.map-tools{right:10px;top:10px}.place-sheet{padding:10px 12px}}
@@ -36,7 +42,7 @@ body.map-expanded{overflow:hidden}
   </div>
   <div id="placeSheet" class="place-sheet" aria-label="선택한 식당" hidden></div>
   <div id="status" role="status"></div>
-</div><section aria-labelledby="list-title"><h2 id="list-title">맛집 목록</h2><p class="meta">출처별 리뷰 합계가 100건 이상이고 평가가 있는 식당을 최대 10곳 보여줘요. 네이버는 방문자 리뷰, 카카오는 별점 평가 건수를 사용해요.</p><details><summary>추천 점수 계산법</summary><p>확인된 출처의 5점 만점 별점을 출처마다 같은 비중으로 평균 내고 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 출처와 기준일이 표시된 기본 데이터에 이 기기에서 저장한 평가를 반영해요.</p></details><p role="status" id="notice"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div><details id="inputCandidates"><summary id="candidateTitle">평가 입력용 후보</summary><p>출처별로 식당과 지점을 확인하고 전체 리뷰 수와 평가를 입력하세요. 가까운 후보 20곳을 표시하며, 이름으로 다른 후보도 찾을 수 있어요.</p><label>후보 이름 검색 <input type="search" id="nameFilter"></label><div id="candidates"></div></details></section></div></main><script>
+</div><section aria-labelledby="list-title"><h2 id="list-title">맛집 목록</h2><p class="meta">출처별 리뷰 합계가 100건 이상이고 평가가 있는 식당을 최대 10곳 보여줘요. 네이버는 방문자 리뷰, 카카오는 별점 평가 건수를 사용해요.</p><details><summary>추천 점수 계산법</summary><p>확인된 출처의 5점 만점 별점을 출처마다 같은 비중으로 평균 내고 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 출처와 기준일이 표시된 기본 데이터에 이 기기에서 저장한 평가를 반영해요. 한국 블루리본은 1·2·3개에 +2·4·6점, 일본 타베로그 백명점은 +2점, 타베로그 어워드 동·은·금상은 +2·4·6점이에요. 한 지점의 확인된 최고 등급 한 건만 더해 최대 106점이에요. 부정 후기 감점은 검토한 표본을 쓰고, 같은 출처에 직접 입력한 검토 건수가 있으면 그 집계를 우선해요.</p></details><a class="review-action" id="researchReviews" target="_blank" rel="noopener noreferrer" hidden>검색 결과의 최신 후기 검토 · ChatGPT 열기 ↗</a><p role="status" id="notice"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div><details id="inputCandidates"><summary id="candidateTitle">평가 입력용 후보</summary><p>출처별로 식당과 지점을 확인하고 전체 리뷰 수와 평가를 입력하세요. 가까운 후보 20곳을 표시하며, 이름으로 다른 후보도 찾을 수 있어요.</p><label>후보 이름 검색 <input type="search" id="nameFilter"></label><div id="candidates"></div></details></section></div></main><script>
 const $ = id => document.getElementById(id);
 const platforms = {naver:'네이버', kakao:'카카오', google:'구글', tabelog:'타베로그'};
 const issues = {taste:'맛·음식 상태',service:'응대',clean:'위생',wait:'대기',value:'가격',other:'기타'};
@@ -59,6 +65,12 @@ const catalog = [
       naver: {rating:4.63, published:354}, kakao: {rating:4.3, published:23, place:'848598845'},
       google: {rating:4.2, published:90, path:'짬뽕각+본점/data=!3m1!4b1!4m4!3m3!1s0x356527f550bf2c0d:0x5deb4d3abd9da743!16s%2Fg%2F11grv9yx0c!20s8Q89J86G%2B738'}
     }},
+  {id:'naver/11718277', name:'대추나무집 본점', aliases:['대추나무집','대추나무집(본점)'], type:'짜글이', address:'충북 청주시 청원구 사천로18번길 5', lat:36.6772929, lon:127.4807,
+    guides:[{kind:'ribbon', level:1, style:'guide-blue', label:'블루리본 1개 · 2026', url:'https://www.bluer.co.kr/search?query=%EB%8C%80%EC%B6%94%EB%82%98%EB%AC%B4%EC%A7%91&hourMin=0&hourMax=48'}],
+    reviews:{
+      naver:{rating:null, published:743}, kakao:{rating:3.2, published:72, place:'21346457'},
+      google:{rating:3.9, published:1011, path:'대추나무집(본점)/data=!4m5!3m4!1s0x3564d80fb8397805:0x7629058bb7f4995d!16s%2Fg%2F1tf26jd1!19sChIJBXg5uA_YZDURXZn0t4sFKXY!20s8Q89MFGJ%2BW96'}
+    }},
   {id:'naver/1229463533', name:'모리우동', type:'우동', address:'충남 보령시 대흥로 84', lat:36.3517101, lon:126.5903154,
     reviews:{
       naver: {rating:4.67, published:363}, kakao: {rating:4.8, published:18, place:'1219219717'},
@@ -70,6 +82,7 @@ const catalog = [
       google: {rating:2.5, published:2, path:'금강칼국수/data=!3m1!4b1!4m4!3m3!1s0x3570850041bb90eb:0x8d2926d25b5ed867!16s%2Fg%2F11p19rvxjm!20s8Q888G86%2BCQR'}
     }},
   {id:'tabelog/13125862', name:'우동 신', aliases:['うどん 慎','Udon Shin'], type:'우동', address:'東京都渋谷区代々木2-20-16', lat:35.6864949, lon:139.6970006,
+    guides:[{kind:'hyakumeiten', style:'guide-tabelog', label:'타베로그 백명점 · 우동 EAST 2024', url:'https://tabelog.com/tokyo/A1304/A130401/13125862/'}],
     reviews:{
       tabelog: {rating:3.67, published:2738, url:'https://tabelog.com/en/tokyo/A1304/A130401/13125862/'},
       google: {rating:3.9, published:5399, path:'우동+신/@35.686489,139.697001,17z/data=!3m1!4b1!4m6!3m5!1s0x60188cd1efa50001:0x4b21a07a78a71766!8m2!3d35.686489!4d139.697001!16s%2Fg%2F1tcxv71_'}
@@ -86,6 +99,111 @@ const catalog = [
     }}
 ];
 const placesKey = 'ourcalendar.places.v1';
+const dishPhotos = {
+  "pork": {
+    "dish": "돼지국밥",
+    "author": "사이팔사",
+    "license": "by/2.0/kr",
+    "path": "8/8b/Dwaeji-gukbap.jpg",
+    "width": 330
+  },
+  "perilla": {
+    "dish": "들깨칼국수",
+    "author": "향긋한 커피매니아",
+    "license": "by/4.0",
+    "path": "4/4e/Deulkkae-chik-kal-guksu.jpg",
+    "width": 330
+  },
+  "jjam": {
+    "dish": "짬뽕",
+    "author": "Mobius6",
+    "license": "by-sa/4.0",
+    "path": "a/ab/Jjamppong_20241006_001.jpg",
+    "width": 250
+  },
+  "ssam": {
+    "dish": "수육쌈",
+    "author": "코리아넷 / 해외문화홍보원",
+    "license": "by-sa/2.0",
+    "path": "e/eb/KOCIS_BOSSAM,_napa_wraps_with_pork_(4617665783).jpg",
+    "width": 330
+  },
+  "gimbap": {
+    "dish": "꼬마김밥",
+    "author": "Rystheguy",
+    "license": "by-sa/4.0",
+    "path": "c/c5/Mayak_Kimbap.jpg",
+    "width": 330
+  },
+  "clam": {
+    "dish": "해물칼국수",
+    "author": "행복한 초록개구리",
+    "license": "by/4.0",
+    "path": "8/87/Haemul-kal-guksu.jpg",
+    "width": 330
+  },
+  "udon": {
+    "dish": "사누키 우동",
+    "author": "Shene81",
+    "license": "by/3.0",
+    "path": "d/d4/Japanese_Sanuki_Udon.jpg",
+    "width": 330
+  },
+  "curry": {
+    "dish": "수프카레",
+    "author": "Eok12",
+    "license": "by-sa/4.0",
+    "path": "1/1a/Soup_curry.jpg",
+    "width": 330
+  },
+  "ramen": {
+    "dish": "돈코츠 라멘",
+    "author": "毒島みるく",
+    "license": "CC0",
+    "path": "4/40/HakataFuryu_Tonkotsu-ramen.jpg",
+    "width": 250
+  }
+};
+// One entry per inspected diner review. Blank entries count only toward the inspected sample.
+// Navigation uses stable branch listings when individual visitor links are unavailable.
+const diningReviews = {
+  'naver/1020242907':{photo:'pork', platform:'naver', entries:[
+    {}, {}, {menu:'모듬국밥'}, {combo:'국밥에 깍두기'}, {menu:'머리국밥'}, {tip:'매운맛을 원하면 따로 나온 청양고추를 조금씩 넣어 보세요.'}
+  ]},
+  'naver/2083913554':{photo:'perilla', platform:'naver', entries:[
+    {menu:'만두전골'}, {menu:'들깨수제비',combo:'들깨수제비에 김치만두'}, {menu:'들깨수제비',tip:'수제비를 먹고 나서 남은 국물에 밥을 곁들인 후기가 있어요.'},
+    {combo:'들깨 국물에 겉절이'}, {menu:'들깨칼국수',combo:'들깨칼국수와 손만두'}, {menu:'들깨칼국수'}
+  ]},
+  'naver/1166001336':{photo:'jjam', platform:'naver', entries:[
+    {combo:'짬뽕과 탕수육',tip:'탕수육에 파채를 얹어 먹은 후기가 있어요.'}, {menu:'해물짬뽕',combo:'해물짬뽕과 미니탕수육'}, {menu:'해물짬뽕'}, {menu:'육짬뽕'}, {}
+  ]},
+  'naver/11718277':{photo:'ssam', platform:'naver', entries:[
+    {menu:'촌돼지 짜글이',issue:'taste'}, {menu:'촌돼지 짜글이'}, {menu:'촌돼지 짜글이'}, {menu:'촌돼지 짜글이',combo:'돼지고기와 상추·파무침'},
+    {issue:'taste'}, {tip:'처음엔 고기를 쌈으로 먹고, 국물이 졸면 밥에 비벼 보세요.'}, {issue:'taste'}
+  ]},
+  'naver/1229463533':{photo:'gimbap', platform:'naver', entries:[
+    {menu:'차돌해장우동'}, {tip:'아이와 간 방문객은 김밥을 얇게 썰어 달라고 요청했어요.'}, {menu:'멸추김밥',combo:'멸추김밥과 해장우동'},
+    {menu:'차돌해장우동',combo:'차돌해장우동과 꼬마김밥'}, {menu:'꼬마김밥'}, {}
+  ]},
+  'naver/2044903185':{photo:'clam', platform:'naver', entries:[
+    {menu:'해물칼국수'}, {menu:'해물칼국수'}, {menu:'산더미 해물칼국수'}, {menu:'얼큰칼국수',combo:'얼큰칼국수와 김치'}, {combo:'칼국수에 겉절이'}, {}
+  ]},
+  'tabelog/13125862':{photo:'udon', platform:'tabelog', entries:[
+    {menu:'가시와텐 자루우동',combo:'차가운 자루우동과 닭튀김',url:'https://tabelog.com/tokyo/A1304/A130401/13125862/dtlrvwlst/B357418340/'},
+    {menu:'가마타마 우동',combo:'달걀 우동에 명란과 버터',url:'https://tabelog.com/tokyo/A1304/A130401/13125862/'},
+    {menu:'튀김 자루우동',tip:'차가운 우동은 소스에 찍기 전에 면 한 가닥의 탄력부터 맛보세요.',url:'https://tabelog.com/tokyo/A1304/A130401/13125862/dtlrvwlst/B437054003/?type=0'}
+  ]},
+  'tabelog/1082918':{photo:'curry', platform:'tabelog', entries:[
+    {menu:'닭다리와 채소 수프카레',combo:'닭다리 카레와 구운 브로콜리',issue:'wait',url:'https://tabelog.com/hokkaido/A0101/A010102/1082918/dtlrvwlst/B539597881/'},
+    {menu:'닭다리와 채소 수프카레',url:'https://tabelog.com/hokkaido/A0101/A010102/1082918/dtlrvwlst/B533115448/'},
+    {menu:'닭다리와 채소 수프카레',url:'https://tabelog.com/hokkaido/A0101/A010102/1082918/dtlrvwlst/B525641315/'},
+    {tip:'밥에 구운 치즈를 추가해 수프카레와 곁들인 후기가 있어요.',url:'https://tabelog.com/hokkaido/A0101/A010102/1082918/dtlrvwlst/B533243692/'}
+  ]},
+  'tabelog/40004980':{photo:'ramen', platform:'tabelog', entries:[
+    {menu:'아지타마 라멘',url:'https://tabelog.com/fukuoka/A4001/A400103/40004980/dtlrvwlst/B487713511/'},
+    {tip:'국물을 먼저 맛본 뒤 테이블의 붉은 생강절임을 더하면 뒷맛이 산뜻해진다는 후기가 있어요.',url:'https://tabelog.com/fukuoka/A4001/A400103/40004980/dtlrvwlst/B447079611/'}
+  ]}
+};
 let recent = [];
 try {
   const saved = JSON.parse(localStorage.getItem(placesKey));
@@ -126,6 +244,10 @@ function showPlace(place,fromList=false) {
   const ratings=sources().map(key=>place.data[key]?.rating).filter(r=>r!=null);
   const average=ratings.length?'평균 ★ '+(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(2):'평점 미확인';
   sheet.append(heading,node('p',[average,'리뷰 '+place.reviewCount.toLocaleString('ko-KR')+'건',(place.distance/1000).toFixed(1)+'km'].join(' · ')));
+  if(place.guide) sheet.append(guideLink(place));
+  if(place.score && place.reviewCount>=100) sheet.append(node('p','추천 '+place.score.value+'점'+(place.score.bonus?' · 가이드 +'+place.score.bonus+'점':'')));
+  const menus=mostMentioned(Object.values(place.sample || {}).flat(),'menu');
+  if(menus.length) sheet.append(node('p','후기 추천 메뉴 · '+menus.filter(x=>x[1]===menus[0][1]).slice(0,3).map(x=>x[0]).join(', ')));
   if(place.address)sheet.append(node('p',place.address));
   const actions=node('div',undefined,'sheet-actions'), directions=node('a','구글 지도 길찾기 ↗'), compare=node('button','리뷰 비교');
   directions.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(place.lat+','+place.lon);
@@ -155,9 +277,10 @@ function drawMarkers() {
     if(!ranked && !$('inputCandidates').open)continue;
     const size=ranked?28:20, baseOffset=ranked?500-i:0;
     const symbol=node('span'); symbol.append(node('span',undefined,'pin-shape'),node('span',ranked?String(i+1):'•','pin-rank'));
+    if(place.guide) symbol.append(node('span',undefined,'pin-guide '+place.guide.style));
     const icon=L.divIcon({className:'map-pin'+(ranked?'':' pending'),html:symbol,iconSize:[size,size+6],iconAnchor:[size/2,size+3]});
     const marker=L.marker([place.lat,place.lon],{icon,title:place.name,baseOffset,zIndexOffset:baseOffset}).addTo(markers);
-    marker.getElement().setAttribute('aria-label',place.name+' 지도 핀');
+    marker.getElement().setAttribute('aria-label',place.name+' 지도 핀'+(place.guide?' · '+place.guide.label:''));
     marker.on('click',()=>showPlace(place));pinMarkers.set(place.id,marker);
   }
   if(selectedPlaceId)showPlace(visiblePlaces.find(p=>p.id===selectedPlaceId && pinMarkers.has(p.id)) || null);
@@ -198,6 +321,141 @@ function node(tag, text, cls) {
   if(cls) el.className = cls;
   return el;
 }
+function guideLink(place) {
+  const {label,style,url}=place.guide;
+  const link=node('a',label+' ↗','guide-link '+style);
+  link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+  link.setAttribute('aria-label',place.name+' '+label+' 공식 선정 정보 보기');
+  return link;
+}
+function guideBonus(guide) {
+  if(!guide) return 0;
+  if(guide.kind==='hyakumeiten') return 2;
+  if(guide.kind==='tabelog-award') return ({bronze:2,silver:4,gold:6})[guide.level] || 0;
+  if(guide.kind==='ribbon' && [1,2,3].includes(guide.level)) return 2*guide.level;
+  return 0;
+}
+function photoForPlace(row) {
+  const known=diningReviews[row.id];
+  if(known) return dishPhotos[known.photo];
+  const menu=(row.type+' '+row.name).toLowerCase();
+  for(const [pattern,key] of [[/수프카레|스프카레|soup.curry|スープカレー/,'curry'],[/돈코츠|하카타.?라멘|tonkotsu|豚骨/,'ramen'],[/돼지국밥|돼지.?국밥/,'pork'],[/들깨칼국수/,'perilla'],[/해물칼국수|바지락칼국수/,'clam'],[/짬뽕/,'jjam'],[/꼬마김밥/,'gimbap'],[/사누키|讃岐|sanuki/,'udon']]) {
+    if(pattern.test(menu))return dishPhotos[key];
+  }
+  return null;
+}
+function externalLink(label,url,cls) {
+  const link=node('a',label,cls);link.href=url;link.target='_blank';link.rel='noopener noreferrer';return link;
+}
+function dishThumbnail(photo) {
+  const filename=photo.path.split('/').pop(), fileUrl='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(filename);
+  const link=externalLink(undefined,fileUrl,'dish-photo'), img=node('img');
+  link.setAttribute('aria-label',photo.dish+' 예시 사진 · '+photo.author+' · 원본 보기');
+  img.alt=photo.dish+' 예시';img.decoding='async';img.width=83;img.height=72;
+  const path=photo.path.split('/').map(encodeURIComponent).join('/');
+  img.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/'+path+'/'+photo.width+'px-'+encodeURIComponent(filename);
+  img.onerror=()=>{link.className='dish-photo unavailable';link.textContent=photo.dish+' 사진 보기 ↗';};
+  link.append(img,node('span',photo.dish+' 예시'));
+  return link;
+}
+function photoCredit(photo) {
+  const block=node('div',undefined,'photo-credit');
+  const license=photo.license==='CC0'?'CC0':'CC '+photo.license.toUpperCase().replaceAll('/',' ');
+  const url=photo.license==='CC0'?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/'+photo.license+'/';
+  block.append(node('span','예시 사진 · '+photo.author+' · '),externalLink(license,url));
+  return block;
+}
+function reviewedSample(row) {
+  const curated=diningReviews[row.id], groups={};
+  if(curated) groups[curated.platform]=curated.entries;
+  for(const id of [row.previousId,row.id].filter(Boolean)) {
+    try {
+      const added=JSON.parse(localStorage.getItem('ourcalendar.dining.v1.'+id)) || {};
+      for(const key of sources()) {
+        if(!Object.hasOwn(added,key)) continue;
+        const notes=Array.isArray(added[key])?added[key].filter(n=>n && typeof n==='object'):[];
+        if(notes.length) groups[key]=notes;
+        else if(curated?.platform===key) groups[key]=curated.entries;
+        else delete groups[key];
+      }
+    } catch {}
+  }
+  return groups;
+}
+function mostMentioned(entries,key) {
+  const votes=new Map();
+  for(const entry of entries) if(entry[key]) votes.set(entry[key],(votes.get(entry[key])||0)+1);
+  return [...votes].sort((a,b)=>b[1]-a[1]);
+}
+const menuTerms=[
+  '산더미 해물칼국수','들깨칼국수','바지락칼국수','해물칼국수','얼큰칼국수','들깨수제비','해물짬뽕','육짬뽕','미니탕수육','차돌해장우동','해장우동','모듬국밥','머리국밥','순대국밥','수육국밥','꼬마김밥','멸추김밥','만두전골','촌돼지 짜글이','짜글이','아지타마 라멘','가마타마 우동','수프카레','카이센동','사시미','돈카츠','치킨','김치찌개','비빔밥','냉면','파스타','피자','볶음밥','우동','자루소바','초밥','라멘','새우튀김','스테이크','버거','떡볶이','김밥','手打ちうどん','天ざる','ざるうどん','ラーメン','海鮮丼','スープカレー','とんかつ','寿司'
+];
+function readReviewLines(text) {
+  const lines=[...new Set(text.split(/\n/).map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean))];
+  return lines.map(line=>{
+    const sentences=line.split(/[.!?。！？]+/).map(s=>s.trim()).filter(Boolean);
+    const positive=s=>/맛있|맛있었|맛나|추천|좋았|잘 먹|잘먹|美味|おいし|おすすめ/.test(s) && !/별로|비추천|실망|추천하지|추천 안|맛없|맛있지 않|짜증|まずい|おすすめしない/.test(s);
+    const note={};
+    for(const sentence of sentences) {
+      if(!positive(sentence)) continue;
+      const menu=menuTerms.find(m=>sentence.includes(m));
+      if(!note.menu && menu) note.menu=menu;
+      if(!note.combo && /조합|곁들|함께 먹|같이 먹|一緒に|組み合わせ/.test(sentence)) note.combo=sentence.slice(0,160);
+      if(!note.tip && /찍어|얹어|비벼|넣어|싸서|싸먹|말아|つけて|加えて|混ぜて/.test(sentence)) note.tip=sentence.slice(0,160);
+    }
+    return note;
+  });
+}
+function reviewReader(row) {
+  const panel=node('details'), select=node('select'), body=node('textarea'), feedback=node('p','','feedback');
+  panel.append(node('summary','후기 본문에서 메뉴·팁 찾기'));
+  const source=node('label','후기 출처 ');for(const key of sources()) {const opt=node('option',platforms[key]);opt.value=key;select.append(opt);}source.append(select);
+  body.rows=4;body.maxLength=50000;body.style.width='100%';body.setAttribute('aria-label','검토할 후기 본문');body.placeholder='후기 한 건을 한 줄에 붙여넣으세요.';
+  const inspect=node('button','검토하기'), save=node('button','검토한 메뉴·팁 저장'), reset=node('button','이 출처의 기본 후기 복원');
+  for(const button of [inspect,save,reset])button.type='button';
+  save.hidden=true;feedback.setAttribute('role','status');
+  let draft=[];
+  select.onchange=body.oninput=()=>{draft=[];save.hidden=true;feedback.textContent='';};
+  inspect.onclick=()=>{
+    draft=readReviewLines(body.value);save.hidden=!draft.length;
+    if(!draft.length){feedback.textContent='후기 본문을 붙여넣으세요.';return;}
+    const top=mostMentioned(draft,'menu').map(x=>x[0]).slice(0,3);
+    feedback.textContent=draft.length+'건 검토 · 메뉴 '+(top.join(', ')||'미확인')+' · 조합 '+draft.filter(n=>n.combo).length+'건 · 먹는 팁 '+draft.filter(n=>n.tip).length+'건';
+  };
+  const persist=notes=>{
+    try {
+      const key='ourcalendar.dining.v1.'+row.id, previous=JSON.parse(localStorage.getItem(key))||{};
+      localStorage.setItem(key,JSON.stringify({...previous,[select.value]:notes}));
+    } catch {feedback.textContent='기기 저장 공간을 사용할 수 없어요.';return;}
+    $('notice').textContent=row.name+'의 후기 표본을 갱신했어요.';render();
+  };
+  save.onclick=()=>{if(draft.length)persist(draft);};reset.onclick=()=>persist(null);
+  panel.append(node('p','직접 읽은 후기를 넣으면 추천 표현이 있는 문장에서 메뉴·조합·팁을 찾아요. 저장하면 이 기기에서 해당 출처의 메뉴 안내에 사용해요.','meta'),source,body,inspect,save,reset,feedback);
+  return panel;
+}
+function diningNotes(row) {
+  const panel=node('div',undefined,'dining-notes'), entries=Object.values(row.sample).flat();
+  panel.append(node('h4','후기에서 고른 메뉴'));
+  if(!entries.length) {
+    panel.append(node('p','검토한 후기 본문이 아직 없어요. 아래에서 이 지점의 후기를 추가할 수 있어요.','meta'));return panel;
+  }
+  const facts=node('dl');
+  const add=(label,text)=>{if(text) facts.append(node('dt',label),node('dd',text));};
+  const menus=mostMentioned(entries,'menu');
+  const best=menus.filter(item=>item[1]===menus[0][1]).slice(0,3);
+  add('베스트 메뉴',best.map(([dish,n])=>dish+' ('+n+'건)').join(' · '));
+  add('추천 조합',mostMentioned(entries,'combo').slice(0,2).map(item=>item[0]).join(' / '));
+  add('먹는 팁',mostMentioned(entries,'tip')[0]?.[0]);
+  if(!facts.children.length) panel.append(node('p','확인한 후기에서 구체적인 메뉴나 먹는 방법을 찾지 못했어요.','meta'));
+  else panel.append(facts);
+  const footer=node('footer');footer.append(node('span','검토한 후기 '+entries.length+'건 · '));
+  for(const [key,notes] of Object.entries(row.sample)) {
+    if(notes!==diningReviews[row.id]?.entries) footer.append(node('span','직접 가져온 후기 · '));
+    const urls=[...new Set(notes.map(n=>n.url || searchLink(key,row)))];
+    urls.forEach((url,i)=>{const link=externalLink(platforms[key]+(urls.length>1?' '+(i+1):'')+' ↗',url);footer.append(link,node('span',' '));});
+  }
+  panel.append(footer);return panel;
+}
 function evidence(id) {
   if (!cache.has(id)) {
     let data = {};
@@ -228,16 +486,20 @@ function searchLink(key, row) {
   const query = encodeURIComponent([row.name,row.address || row.area].filter(Boolean).join(' '));
   return {naver:'https://map.naver.com/p/search/'+query,kakao:'https://map.kakao.com/?q='+query,google:'https://www.google.com/maps/search/?api=1&query='+query,tabelog:'https://tabelog.com/rstLst/?sw='+query}[key];
 }
-function score(data, keys) {
+function score(data, keys, sample={}, guide) {
   let total=0, negative=0, reviewed=0, published=0;
   const ratings=[], counts={};
   for(const key of keys) {
-    const entry=data[key];
-    if(!entry) continue;
+    const entry=data[key] || {}, notes=sample[key] || [];
     if(entry.rating!=null) ratings.push(entry.rating);
-    if(entry.total>0) reviewed++;
-    total+=entry.total; published+=entry.published||0;
-    for(const [issue,n] of Object.entries(entry.counts)) {
+    const read=entry.total || notes.length;
+    if(read>0) reviewed++;
+    total+=read; published+=entry.published||0;
+    const issueCounts=entry.total?entry.counts:notes.reduce((sum,n)=>{
+      if(Object.hasOwn(issues,n.issue)) sum[n.issue]=(sum[n.issue]||0)+1;
+      return sum;
+    },{});
+    for(const [issue,n] of Object.entries(issueCounts || {})) {
       negative+=n;
       counts[issue]=(counts[issue]||0)+n;
     }
@@ -247,7 +509,8 @@ function score(data, keys) {
   const repeated=Object.entries(counts).filter(([k,n])=>k!=='other' && n>=2);
   const fraction=total ? 65*negative/(total+2) : 0;
   const repeat=Math.min(20,repeated.reduce((sum,[,n])=>sum+5*(n-1),0));
-  return {published,value:Math.max(0,Math.round(base-fraction-repeat)),total,negative,reviewed,ratings:ratings.length,base:Math.round(base),penalty:Math.round(fraction),repeat,repeated};
+  const bonus=guideBonus(guide);
+  return {published,value:Math.max(0,Math.round(base-fraction-repeat+bonus)),bonus,total,negative,reviewed,ratings:ratings.length,base:Math.round(base),penalty:Math.round(fraction),repeat,repeated};
 }
 function field(label, value, min, max, step) {
   const wrapper=node('label',label), input=node('input');
@@ -313,8 +576,10 @@ function render() {
   const list=$('results'); list.replaceChildren();
   const candidates=$('candidates'); candidates.replaceChildren();
   const ranked=rows.map(row=>{
-    const data=combinedEvidence(row), keys=sources();
-    return {...row,data,score:score(data,keys),reviewCount:keys.reduce((sum,k)=>sum+(data[k]?.published||0),0)};
+    const data=combinedEvidence(row), keys=sources(), sample=reviewedSample(row);
+    const curated=diningReviews[row.id], assessed=curated?{[curated.platform]:curated.entries}:{};
+    const guide=(row.guides || []).reduce((best,next)=>guideBonus(next)>guideBonus(best)?next:best,null);
+    return {...row,data,sample,guide,score:score(data,keys,assessed,guide),reviewCount:keys.reduce((sum,k)=>sum+(data[k]?.published||0),0)};
   }).sort((a,b)=>(b.score?.value??-1)-(a.score?.value??-1)||a.distance-b.distance);
   const qualifies=row=>row.reviewCount>=100 && row.score;
   const recommended=ranked.filter(qualifies).slice(0,10);
@@ -323,25 +588,45 @@ function render() {
   const matching=pending.filter(row=>row.name.toLowerCase().includes(query));
   $('candidateTitle').textContent='평가 입력용 후보 ('+pending.length+'곳)';
   if(!recommended.length) list.append(node('p','전체 리뷰 100개 이상과 평가가 확인된 식당이 아직 없어요.'));
+  const research=$('researchReviews'), targets=recommended.length?recommended:matching.slice(0,10);
+  research.hidden=!targets.length;
+  if(targets.length) {
+    research.textContent=(recommended.length?'추천 식당':'가까운 후보')+' '+targets.length+'곳 최신 후기 검토 · ChatGPT 열기 ↗';
+    const names=targets.map(p=>p.name+' ('+(p.address || p.area || '')+')').join('\n');
+    const providers=region==='JP'?'구글 지도와 타베로그':'네이버·카카오·구글 지도';
+    const prompt=providers+'의 최신 공개 방문 후기를 웹 검색으로 검토해 줘. 아래 식당과 지점을 주소로 구별하고, 식당별로 실제 검토한 후기의 출처 링크와 날짜, 반복된 불만, 추천 메뉴, 같이 먹기 좋은 조합과 먹는 방법을 한국어로 정리해 줘. 확인하지 못한 정보는 미확인으로 표시해 줘.\n'+names;
+    research.href='https://chatgpt.com/?q='+encodeURIComponent(prompt);
+  }
   visiblePlaces=[...recommended,...matching.slice(0,20)];
   drawMarkers();
   for(const [i,row] of visiblePlaces.entries()) {
     const card=node('article',undefined,'item'), s=row.score;
     card.id='restaurant-'+row.id;card.tabIndex=-1;
-    card.append(node('h3',(qualifies(row)?(i+1)+'. ':'')+row.name),node('p',[row.type,(row.distance/1000).toFixed(1)+'km',row.address].filter(Boolean).join(' · '),'meta'));
+    const heading=node('div',undefined,'rank-title'), photo=photoForPlace(row);
+    heading.append(node('h3',(qualifies(row)?(i+1)+'. ':'')+row.name));
+    if(qualifies(row)) {
+      if(photo) heading.append(dishThumbnail(photo));
+      else heading.append(externalLink('사진 찾아보기 ↗',searchLink(region==='JP'?'tabelog':'naver',row),'review-action'));
+    }
+    card.append(heading,node('p',[row.type,(row.distance/1000).toFixed(1)+'km',row.address].filter(Boolean).join(' · '),'meta'));
+    if(row.guide) card.append(guideLink(row));
     card.append(node('p','확인된 전체 리뷰 '+row.reviewCount+'개','meta'));
     card.append(node('strong',qualifies(row) ? '추천 '+s.value+'점' : (row.reviewCount>=100?'평가 입력 대기':'추천 제외 · 리뷰 100개 미확인')));
     const locate=node('button','지도에서 보기','show-on-map');
     locate.type='button';locate.hidden=!map;locate.onclick=()=>showPlace(row,true);
-    card.append(locate,comparison(row,sources()));
+    card.append(locate);
+    if(qualifies(row) || Object.keys(row.sample).length) card.append(diningNotes(row));
+    card.append(comparison(row,sources()));
     if(row.reviews) card.append(node('p','기본 자료 확인일 '+snapshotDate,'meta'));
     if(s) {
       const repeated=s.repeated.map(([k,n])=>issues[k]+' '+n+'건').join(', ');
-      card.append(node('p',(s.ratings?'별점 기준 ':'별점 미입력 기본 ')+s.base+'점'+(s.total?' · 읽은 후기 '+s.total+'건 중 부정 '+s.negative+'건 (−'+s.penalty+'점)':' · 직접 입력한 부정 후기 없음')+(s.repeat?' · 반복 불만 '+repeated+' (−'+s.repeat+'점)':''),'meta'));
+      card.append(node('p',(s.ratings?'별점 기준 ':'별점 미입력 기본 ')+s.base+'점'+(s.total?' · 검토 '+s.total+'건 중 부정 '+s.negative+'건 (−'+s.penalty+'점)':' · 검토한 후기 없음')+(s.repeat?' · 반복 불만 '+repeated+' (−'+s.repeat+'점)':'')+(s.bonus?' · 가이드 +'+s.bonus+'점':''),'meta'));
     }
     const edit=node('details');edit.append(node('summary','내가 확인한 후기 반영'));
     for(const key of sources()) edit.append(editor(row,key,row.data));
+    edit.append(reviewReader(row));
     card.append(edit);
+    if(photo && qualifies(row)) card.append(photoCredit(photo));
     (qualifies(row)?list:candidates).append(card);
   }
   if(!matching.length) candidates.append(node('p','입력할 후보가 없어요.'));
