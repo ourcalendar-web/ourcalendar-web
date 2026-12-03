@@ -695,12 +695,15 @@ function render() {
   $('candidateTitle').textContent='평가 입력용 후보 ('+pending.length+'곳)';
   if(!recommended.length) list.append(node('p','현재 필터에서 전체 리뷰 100개 이상과 평가가 확인된 식당이 없어요.'));
   const research=$('researchReviews'), targets=recommended.length?recommended:matching.slice(0,rankLimit);
-  research.hidden=!targets.length;
-  if(targets.length) {
-    research.textContent=(recommended.length?'추천 식당':'가까운 후보')+' '+targets.length+'곳 최신 후기 검토 · ChatGPT 열기 ↗';
+  const namedArea=currentArea && currentArea!=='지도 중심' ? currentArea : '';
+  research.hidden=!targets.length && !namedArea;
+  if(!research.hidden) {
+    research.textContent=targets.length?(recommended.length?'추천 식당':'가까운 후보')+' '+targets.length+'곳 최신 후기 검토 · ChatGPT 열기 ↗':'이 지역 조건으로 최신 맛집 찾기 · ChatGPT 열기 ↗';
     const names=targets.map(p=>p.name+' ('+(p.address || p.area || '')+')').join('\n');
     const providers=region==='JP'?'구글 지도와 타베로그':'네이버·카카오·구글 지도';
-    const prompt=providers+'의 최신 공개 방문 후기를 웹 검색으로 검토해 줘. 아래 식당과 지점을 주소로 구별하고, 식당별로 실제 검토한 후기의 출처 링크와 날짜, 반복된 불만, 추천 메뉴, 같이 먹기 좋은 조합과 먹는 방법을 한국어로 정리해 줘. 확인하지 못한 정보는 미확인으로 표시해 줘.\n'+names;
+    const order=sort==='years'?'공식 출처에서 확인한 선정 연도 수가 많은 순서(같은 연도는 1회)':sort==='level'?'확인된 최고 선정 등급순':'후기 기반 추천순';
+    const conditions=[namedArea,namedArea && '반경 '+Number($('radius').value)/1000+'km',includeMeat?'고기집 포함':'고기집 제외',guideOnly && guideName+'만','전체 리뷰 100개 이상',order].filter(Boolean).join(' · ');
+    const prompt=conditions+' 조건으로 최대 20곳을 정리해 줘. '+providers+'의 최신 공개 방문 후기를 웹 검색으로 검토하고 지점을 주소로 구별해 줘. 식당별로 실제 검토한 후기의 출처 링크와 날짜, 반복된 불만, 추천 메뉴, 같이 먹기 좋은 조합과 먹는 방법을 한국어로 정리해 줘. 선정 횟수에는 확인된 연도와 근거를 붙이고 확인하지 못한 정보는 미확인으로 표시해 줘.'+(names?'\n검토할 식당\n'+names:'');
     research.href='https://chatgpt.com/?q='+encodeURIComponent(prompt);
   }
   visiblePlaces=[...recommended,...matching.slice(0,20)];
@@ -861,7 +864,7 @@ async function search(lat,lon,area='',options={}) {
   $('status').textContent=label+(initial?' · 실시간 검색이 지연되어 저장된 식당 '+initial+'곳을 표시해요.':' · 실시간 검색이 지연되고 있어요. 이 반경에 저장된 식당은 없어요.');
   $('recovery').hidden=false;
 }
-let regionLookup=null;
+let regionLookup=null, locationIntent=0;
 const placeSearchCache=new Map();
 function cancelRegionLookup() {
   regionLookup?.abort();regionLookup=null;
@@ -879,7 +882,7 @@ function useRegion(place) {
 }
 function regionMatches(query,country) {
   const text=query.toLowerCase().replace(/\s+/g,'');
-  const aliases={'청주옥산':['옥산면','청주시흥덕구옥산면','청주옥산면'],'보령':['보령시'],'도쿄':['東京','東京市','tokyo'],'삿포로':['札幌','札幌市','sapporo'],'후쿠오카':['福岡','福岡市','fukuoka']};
+  const aliases={'청주옥산':['옥산면','청주시흥덕구옥산면','청주옥산면'],'보령':['보령시'],'도쿄':['東京','東京都','tokyo'],'삿포로':['札幌','札幌市','sapporo'],'후쿠오카':['福岡','福岡市','fukuoka']};
   return Array.from($('city').options).filter(o=> {
     const name=o.textContent.toLowerCase().replace(/\s+/g,'');
     return (country==='auto'||country===o.dataset.region) && (name===text || aliases[name]?.includes(text));
@@ -898,7 +901,10 @@ async function findRegions(query,country,signal) {
   const codes=country==='auto'?'kr,jp':country.toLowerCase();
   let matches=[], answered=false;
   try {
-    const params=new URLSearchParams({q:query,format:'jsonv2',addressdetails:'1',countrycodes:codes,limit:'6','accept-language':'ko,ja,en'});
+    const cityNames={'교토':'京都市','교토시':'京都市','오사카':'大阪市','나고야':'名古屋市','요코하마':'横浜市','오타루':'小樽市','구마모토':'熊本市','히로시마':'広島市','도쿄신주쿠':'東京都 新宿区','신주쿠구':'東京都 新宿区'};
+    const cityName=country!=='KR' && cityNames[compact];
+    const params=new URLSearchParams({q:cityName||query,format:'jsonv2',addressdetails:'1',countrycodes:cityName?'jp':codes,limit:'6','accept-language':'ko,ja,en'});
+    if(cityName)params.set('layer','address');
     const found=await fetchJSON('https://nominatim.openstreetmap.org/search?'+params,signal,5500);
     if(Array.isArray(found)) {
       answered=true;
@@ -924,7 +930,7 @@ async function findRegions(query,country,signal) {
 }
 $('regionQuery').oninput=cancelRegionLookup;
 $('regionSearch').onsubmit=async e=>{
-  e.preventDefault();cancelRegionLookup();
+  e.preventDefault();cancelRegionLookup();locationIntent++;
   const query=$('regionQuery').value.trim();if(!query)return;
   const request=new AbortController();regionLookup=request;$('regionHint').textContent='지역을 찾고 있어요…';
   try {
@@ -948,9 +954,9 @@ function citySearch(){
 $('citygo').onclick=citySearch;
 $('gps').onclick=()=>{
   cancelRegionLookup();
-  const id=stop();$('status').textContent='현재 위치를 확인하고 있어요…';
+  const id=stop(),intent=++locationIntent;$('status').textContent='현재 위치를 확인하고 있어요…';
   if(!navigator.geolocation){$('status').textContent='지역을 선택해 검색해 주세요.';return;}
-  navigator.geolocation.getCurrentPosition(p=>{if(id===generation)search(p.coords.latitude,p.coords.longitude);},()=>{if(id===generation)$('status').textContent='위치를 확인할 수 없어요. 지역을 선택해 주세요.';},{timeout:12000});
+  navigator.geolocation.getCurrentPosition(p=>{if(id===generation && intent===locationIntent)search(p.coords.latitude,p.coords.longitude);},()=>{if(id===generation && intent===locationIntent)$('status').textContent='위치를 확인할 수 없어요. 지역을 선택해 주세요.';},{timeout:12000});
 };
 $('radius').onchange=()=>{if(center)search(...center,currentArea,{region:areaRegion});};
 $('country').onchange=()=>{
