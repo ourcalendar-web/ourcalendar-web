@@ -31,7 +31,15 @@ body.map-expanded{overflow:hidden}
 @media(max-width:760px){.map-frame{height:clamp(360px,61vh,550px);margin-inline:-7px}.map-tools{right:10px;top:10px}.place-sheet{padding:10px 12px}}
 @media(max-height:440px){.expanded .place-sheet{max-height:35vh;overflow:auto}.expanded .map-tools{grid-auto-flow:column}}
 .result-nav,.source-maps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.source-maps a,.compact-links a{padding:6px 10px;color:#9f2457}.result-nav button[aria-pressed=true]{background:#ad2b61;color:white}.near-row{border-bottom:1px solid #eddee3;padding:11px 0}.near-row h3{font-size:16px;margin:0}.near-row p{margin:3px 0}.compact-links{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.compact-links a{padding:5px 4px;font-size:13px}.near-row details{font-size:14px}#nearbyPages{align-items:center}#activeArea{overflow-wrap:anywhere}.region-search button[type=submit]{background:#ae2d64;color:white}#mapFrame[hidden]{display:none}
-</style></head><body><header><h1>♡ 우리달력♡</h1><span class="pill">🍴 맛집 추천</span></header><main><div class="panel"><h2>주변 맛집 찾기</h2><p>지역명이나 내 위치로 주변 식당을 실시간 검색해요. 리뷰 100개 이상이 확인된 곳은 추천 순위에서 볼 수 있어요.</p><div class="controls"><button class="primary" id="gps">📍 내 위치 찾기</button><select id="country" aria-label="국가 선택"><option value="auto">국가 자동</option><option value="KR">🇰🇷 한국</option><option value="JP">🇯🇵 일본</option></select><select id="radius" aria-label="검색 반경"><option value="3000">3km</option><option value="5000">5km</option><option value="10000" selected>10km</option><option value="20000">20km</option><option value="30000">30km</option></select><select id="city" aria-label="빠른 지역 선택"><option value="">빠른 지역 선택</option><option data-region="KR" value="36.664781,127.375912">청주 옥산</option><option data-region="KR" value="36.64246,127.48904">청주</option><option data-region="KR" value="36.3500,127.3850">대전</option><option data-region="KR" value="36.3333,126.6128">보령</option><option data-region="JP" value="35.6762,139.6503">도쿄</option><option data-region="JP" value="43.0618,141.3545">삿포로</option><option data-region="JP" value="33.5902,130.4017">후쿠오카</option></select><label class="meat-option" title="삼겹살·갈비구이·야키니쿠 같은 고기구이 전문점"><input type="checkbox" id="includeMeat">고기집 포함</label><label class="meat-option" id="guideControl"><input type="checkbox" id="guidesOnly"><span id="guideFilterName">블루리본 받은 곳만</span></label><select id="sortBy" aria-label="순위 기준"><option value="years" selected>선정 연도 수순</option><option value="level">최다 리본·최고 등급순</option><option value="score">추천 점수순</option></select></div><form id="regionSearch" class="region-search" role="search" aria-label="지역명 검색"><label for="regionQuery">지역명 검색</label><div><input id="regionQuery" type="search" enterkeyhint="search" required maxlength="100" placeholder="예: 청주 오송읍, 홍대, 도쿄 신주쿠" autocomplete="off"><button type="submit">지역 검색</button></div><p id="regionHint" role="status" class="meta"></p><div id="regionChoices"></div></form><div id="sourceMaps" class="source-maps" hidden></div><a id="liveReviews" class="review-action" target="_blank" rel="noopener noreferrer" hidden>이 지역의 최신 후기·선정점 검색 ↗</a><div class="controls" id="recovery" hidden><button id="retry" type="button">주변 후보 다시 검색</button></div><button id="applyLive" type="button" hidden>입력을 마치고 검색 결과 보기</button><div id="mapFrame" class="map-frame" role="region" aria-label="주변 맛집 지도">
+.rank-actions{margin:8px 0}.region-search #mapLookup,.region-search #copyReviewQuery{background:white;color:#783d54}.rank-actions button:disabled{opacity:.55}.region-search #manualQuery{width:100%;min-height:6em}.region-search #regionQuery{width:100%}
+</style></head><body><header><h1>♡ 우리달력♡</h1><span class="pill">🍴 맛집 추천</span></header><main><div class="panel"><h2>주변 맛집 찾기</h2><p>지역을 입력하면 기존 ChatGPT에서 여러 곳의 방문 후기를 비교해 맛집 순위를 볼 수 있어요.</p><div class="controls"><button class="primary" id="gps">📍 내 위치 찾기</button><select id="country" aria-label="국가 선택"><option value="auto">국가 자동</option><option value="KR">🇰🇷 한국</option><option value="JP">🇯🇵 일본</option></select><select id="radius" aria-label="검색 반경"><option value="3000">3km</option><option value="5000">5km</option><option value="10000" selected>10km</option><option value="20000">20km</option><option value="30000">30km</option></select><select id="city" aria-label="빠른 지역 선택"><option value="">빠른 지역 선택</option><option data-region="KR" value="36.664781,127.375912">청주 옥산</option><option data-region="KR" value="36.64246,127.48904">청주</option><option data-region="KR" value="36.3500,127.3850">대전</option><option data-region="KR" value="36.3333,126.6128">보령</option><option data-region="JP" value="35.6762,139.6503">도쿄</option><option data-region="JP" value="43.0618,141.3545">삿포로</option><option data-region="JP" value="33.5902,130.4017">후쿠오카</option></select><label class="meat-option" title="삼겹살·갈비구이·야키니쿠 같은 고기구이 전문점"><input type="checkbox" id="includeMeat">고기집 포함</label><label class="meat-option" id="guideControl"><input type="checkbox" id="guidesOnly"><span id="guideFilterName">블루리본 받은 곳만</span></label><select id="sortBy" aria-label="순위 기준"><option value="years" selected>선정 연도 수순</option><option value="level">최다 리본·최고 등급순</option><option value="score">추천 점수순</option></select></div><form id="regionSearch" class="region-search" action="https://chatgpt.com/" method="get" target="_blank" rel="noopener noreferrer" role="search" aria-label="지역명 검색"><label for="regionQuery">지역명 검색</label><div><input id="regionQuery" type="search" enterkeyhint="search" maxlength="100" placeholder="예: 청주 오송읍, 홍대, 도쿄 신주쿠" autocomplete="off"></div>
+<input type="hidden" name="q" id="reviewQuery"><div class="rank-actions">
+<button id="liveReviews" type="submit" value="reviews">ChatGPT에서 맛집 순위 보기</button>
+<button id="mapLookup" type="submit" value="map">지도에서 검색</button>
+<button id="copyReviewQuery" type="button" hidden>검색 요청 복사</button></div>
+<p class="meta" id="locationHint" hidden></p><p class="meta" id="copyStatus" role="status"></p>
+<textarea id="manualQuery" readonly hidden aria-label="복사할 맛집 검색 요청"></textarea>
+<p id="regionHint" role="status" class="meta"></p><div id="regionChoices"></div></form><div id="sourceMaps" class="source-maps" hidden></div><div class="controls" id="recovery" hidden><button id="retry" type="button">주변 후보 다시 검색</button></div><button id="applyLive" type="button" hidden>입력을 마치고 검색 결과 보기</button><div id="mapFrame" class="map-frame" role="region" aria-label="주변 맛집 지도">
   <div class="map-stage">
     <div id="map" aria-label="식당 위치 지도"></div>
     <button id="areaSearch" class="area-search" type="button" hidden>이 지역 검색</button>
@@ -44,9 +52,9 @@ body.map-expanded{overflow:hidden}
   <div id="placeSheet" class="place-sheet" aria-label="선택한 식당" hidden></div>
   <div id="status" role="status"></div>
 </div><section aria-labelledby="list-title"><h2 id="activeArea">검색할 지역을 선택하세요</h2>
-<nav class="result-nav" aria-label="식당 목록"><button id="nearbyTab" type="button" aria-pressed="true">주변 식당</button><button id="rankingTab" type="button" aria-pressed="false">추천 순위</button></nav>
+<nav class="result-nav" aria-label="식당 목록"><button id="nearbyTab" type="button" aria-pressed="true">주변 식당</button><button id="rankingTab" type="button" aria-pressed="false">저장 자료 순위</button></nav>
 <div id="inputCandidates"><h3 id="candidateTitle">주변 식당</h3><p class="meta" id="candidateHint">OpenStreetMap에서 찾은 식당과 저장된 식당을 거리순으로 보여줘요. 네이버·구글의 현지 검색 결과는 지도 위 링크에서 볼 수 있어요.</p><label>주변 식당 이름 필터 <input type="search" id="nameFilter" placeholder="식당 이름"></label><div id="candidates"></div><button id="moreNearby" hidden type="button">같은 반경에서 식당 더 찾기</button><div id="nearbyPages" class="controls" hidden><button id="prevNearby" type="button">이전</button><span id="pageStatus" role="status"></span><button id="nextNearby" type="button">다음</button></div></div>
-<div id="rankingSection" hidden><h2 id="list-title">추천 순위</h2><p class="meta">출처별 리뷰 합계가 100건 이상이고 평가가 있는 식당을 최대 20위까지 보여줘요. 한국은 네이버 방문자 리뷰와 구글 평가를 사용해요.</p><details><summary>순위와 추천 점수 계산법</summary><p>기본 순위는 자료로 확인한 선정 연도 수로 정해요. 같은 해는 한 번만 세고, 횟수가 같으면 추천 점수, 거리순이에요. 확인된 연도만 집계해요. 한국은 블루리본, 일본은 타베로그 백명점·어워드를 사용해요.</p><p>확인된 출처의 5점 만점 별점을 출처마다 같은 비중으로 평균 내고 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 출처와 기준일이 표시된 기본 데이터에 이 기기에서 저장한 평가를 반영해요. 한국 블루리본은 1·2·3개에 +2·4·6점, 일본 타베로그 백명점은 +2점, 타베로그 어워드 동·은·금상은 +2·4·6점이에요. 한 지점의 확인된 최고 등급 한 건만 더해 최대 106점이에요. 부정 후기 감점은 검토한 표본을 쓰고, 같은 출처에 직접 입력한 검토 건수가 있으면 그 집계를 우선해요.</p></details><a class="review-action" id="researchReviews" target="_blank" rel="noopener noreferrer" hidden>검색 결과의 최신 후기 검토 · ChatGPT 열기 ↗</a><p role="status" id="notice"></p><p id="filterSummary" class="filter-summary" role="status"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div></div></section></div></main><script>
+<div id="rankingSection" hidden><h2 id="list-title">저장 자료 기준 순위</h2><p class="meta">출처별 리뷰 합계가 100건 이상이고 평가가 있는 식당을 최대 20위까지 보여줘요. 한국은 네이버 방문자 리뷰와 구글 평가를 사용해요.</p><details><summary>순위와 추천 점수 계산법</summary><p>기본 순위는 출처로 확인한 서로 다른 선정 연도 수로 정해요. 같은 해는 한 번만 세고, 횟수가 같으면 추천 점수, 거리순이에요. 확인된 연도만 집계해요. 한국은 블루리본, 일본은 타베로그 백명점·어워드를 사용해요.</p><p>확인된 출처의 5점 만점 별점을 출처마다 같은 비중으로 평균 내고 100점으로 환산해요. 별점 없이 후기만 입력하면 80점에서 시작해요. 부정 후기 비율에 따라 65 × 부정 건수 ÷ (읽은 건수 + 2)점을 빼고, 같은 불만은 두 번째부터 건당 5점을 더 빼요(추가 감점 최대 20점, 기타 제외). 같은 후기는 한 번만 세어 주세요. 출처와 기준일이 표시된 기본 데이터에 이 기기에서 저장한 평가를 반영해요. 후기 점수는 0~100점이에요. 한국 블루리본은 지점별로 확인된 선정 연도마다 30점을 더해요. 최고 리본 등급 1·2·3개는 2·4·6점을 한 번 더해요. 일본 타베로그 백명점·어워드도 서로 다른 선정 연도당 30점이며, 백명점·동상은 2점, 은상은 4점, 금상은 6점 중 최고 한 건을 더해요. 부정 후기 감점은 검토한 표본을 쓰고, 같은 출처에 직접 입력한 검토 건수가 있으면 그 집계를 우선해요.</p></details><a class="review-action" id="researchReviews" target="_blank" rel="noopener noreferrer" hidden>이 지역의 최신 리뷰 순위 · ChatGPT에서 보기</a><p role="status" id="notice"></p><p id="filterSummary" class="filter-summary" role="status"></p><div id="results"><p>검색하면 여기에 식당이 표시돼요.</p></div></div></section></div></main><script>
 const $ = id => document.getElementById(id);
 const platforms = {naver:'네이버', google:'구글', tabelog:'타베로그'};
 const issues = {taste:'맛·음식 상태',service:'응대',clean:'위생',wait:'대기',value:'가격',other:'기타'};
@@ -129,6 +137,7 @@ const catalog = [
   {"id":"naver/34794293","name":"오송한우명가","type":"한우구이","address":"충북 청주시 흥덕구 오송읍 오송가락로 255-12","lat":36.6296085,"lon":127.3321065,"meatSpecialist":true,"reviews":{"naver":{"rating":null,"published":230},"google":{"rating":4.1,"published":87,"path":"오송한우명가/data=!4m4!3m3!1s0x35652c8d710cb13b:0xe3d72be3a9c5957e!16s%2Fg%2F11bbtlr0w6"}}}
 ];
 const rankLimit = 20;
+const selectionYearPoints = 30;
 const nearbyPageSize = 15;
 let nearbyPage=0, listView='nearby', nearbyTotal=0, regionMessage='';
 const includeMeatKey = 'ourcalendar.filters.includeMeat.v1';
@@ -552,7 +561,7 @@ function searchLink(key, row) {
   const query = encodeURIComponent([row.name,row.address || row.area].filter(Boolean).join(' '));
   return {naver:'https://map.naver.com/p/search/'+query,google:'https://www.google.com/maps/search/?api=1&query='+query,tabelog:'https://tabelog.com/rstLst/?sw='+query}[key];
 }
-function score(data, keys, sample={}, guide) {
+function score(data, keys, sample={}, guide, yearCount=0) {
   let total=0, negative=0, reviewed=0, published=0;
   const ratings=[], counts={};
   for(const key of keys) {
@@ -575,8 +584,8 @@ function score(data, keys, sample={}, guide) {
   const repeated=Object.entries(counts).filter(([k,n])=>k!=='other' && n>=2);
   const fraction=total ? 65*negative/(total+2) : 0;
   const repeat=Math.min(20,repeated.reduce((sum,[,n])=>sum+5*(n-1),0));
-  const bonus=guideBonus(guide);
-  return {published,value:Math.max(0,Math.round(base-fraction-repeat+bonus)),bonus,total,negative,reviewed,ratings:ratings.length,base:Math.round(base),penalty:Math.round(fraction),repeat,repeated};
+  const bonus=selectionYearPoints*yearCount+guideBonus(guide);
+  return {published,value:Math.max(0,Math.round(base-fraction-repeat))+bonus,bonus,total,negative,reviewed,ratings:ratings.length,base:Math.round(base),penalty:Math.round(fraction),repeat,repeated};
 }
 function field(label, value, min, max, step) {
   const wrapper=node('label',label), input=node('input');
@@ -701,6 +710,48 @@ function setSourceMaps(label,lat,lon,nation) {
     box.append(externalLink('네이버 지도에서 주변 식당 보기 ↗','https://map.naver.com/p/search/'+encodeURIComponent((term?term+' ':'')+'음식점')+'?c='+mercX.toFixed(2)+','+mercY.toFixed(2)+',14,0,0,0,dh'));
   }
 }
+function rankingRequest() {
+  const typed=$('regionQuery').value.trim(), activeName=currentArea && currentArea!=='지도 중심' ? currentArea : '';
+  const point=center && !typed && !activeName ? center.map(n=>n.toFixed(2)).join(', ') : '';
+  const where=typed || activeName || (point && '지도 중심 약 '+point);
+  if(!where)return '';
+  const selected=$('country').value;
+  const known=!typed || typed===activeName ? areaRegion : null;
+  const country=known || (selected!=='auto'?selected:regionMatches(typed,selected)[0]?.region);
+  const kr='한국은 네이버지도 방문자 리뷰·구글지도·다이닝코드·뽈레·식신·캐치테이블에서 후보를 넓게 찾고, 블루리본서베이의 지점별 선정 연도를 확인해.';
+  const jp='일본은 구글지도·타베로그 후기와 타베로그 백명점·어워드의 지점별 선정 연도를 확인해.';
+  const other='그 밖의 국가는 구글지도와 현지 리뷰 출처를 비교해.';
+  const coverage=country==='KR'?kr:country==='JP'?jp:country==='INTL'?other:[kr,jp,other].join(' ');
+  const guideOnly=$('guidesOnly').checked && country!=='INTL';
+  const settings=[$('includeMeat').checked?'고기집 포함':'삼겹살·갈비구이·야키니쿠 등 고기구이 전문점 제외',guideOnly?'해당 국가 가이드 선정점만':'일반 식당도 포함'];
+  const sort=$('sortBy').value;
+  const order=sort==='level'?'최고 선정 등급, 총점, 가까운 거리순':sort==='score'?'총점, 가까운 거리순':'확인된 선정 연도 수, 총점, 가까운 거리순';
+  const title=(country==='KR'?'한국 ':country==='JP'?'일본 ':'')+where;
+  return [
+    '지금 웹을 검색해서 '+title+' 반경 '+Number($('radius').value)/1000+'km의 여행 맛집을 한국어로 추천해 줘. '+settings.join(', ')+'.',
+    coverage+' 카카오는 제외해. 식당명·주소·지점이 맞는 자료만 묶고 거리와 영업 여부를 확인해.',
+    '지점별 출처에서 확인한 방문자 리뷰·평가 합계 100건 이상만 최대 20위. 블로그 글 수, 중복 인용, 광고·협찬 후기는 제외해. 후기 본문을 읽을 수 있는 식당만 순위에 넣고 20곳이 안 되면 확인된 만큼만 보여줘.',
+    '블루리본(일본은 타베로그) 선정 이력에 가장 큰 가산점: 서로 다른 확인 연도당 +'+selectionYearPoints+'점, 같은 해는 1회. 최고 리본 1/2/3개 또는 백명점·동상/은상/금상은 +2/4/6점 중 한번. 연도·등급별 근거 링크가 있을 때만 해당 점수를 줘. 다른 사이트에 소개됐다는 이유로 가산하지 마.',
+    '후기점수는 확인된 출처별 5점 별점 평균×20(별점 없이 읽은 후기만 있으면 80점). 부정 비율 감점=65×부정 건수/(읽은 건수+2), 같은 불만은 두 번째부터 건당 5점 더 감점(최대 20점). 0점 이상으로 반올림 후 가산점을 더해. 확인한 표본만 쓰고 수치를 검증할 수 없으면 미확인으로 밝혀.',
+    '정렬은 '+order+'. 순위 옆에 해당 지점에서 찍은 음식 사진 또는 사진 링크, 거리, 선정 연도, 출처별 리뷰 수와 추천 이유를 간결하게 써 줘. 누구나 누를 수 있는 식당·후기 원문 링크와 확인 날짜를 달아 줘.',
+    '후기에서 많이 추천한 메뉴, 함께 주문할 조합, 먹는 팁과 반복된 불만을 구분해. 한 사람의 경험은 그렇게 표시하고 근거 없는 정보는 미확인으로 남겨. 끝에 이번에 확인하지 못한 출처도 적어 줘.'
+  ].join('\n');
+}
+function updateReviewActions() {
+  const prompt=rankingRequest();
+  $('reviewQuery').value=prompt;$('liveReviews').disabled=!prompt;$('copyReviewQuery').hidden=!prompt;
+  const hint=$('locationHint');
+  hint.hidden=!prompt;hint.textContent=center && (!currentArea || currentArea==='지도 중심') && !$('regionQuery').value.trim()?'선택하면 지도 중심의 대략적인 좌표를 ChatGPT에 전달해요.':'선택한 반경과 필터를 적용해 기존 ChatGPT에서 웹 검색을 열어요.';
+  const link=$('researchReviews');link.hidden=!prompt;
+  if(prompt)link.href='https://chatgpt.com/?q='+encodeURIComponent(prompt);
+  else link.removeAttribute?.('href');
+  if($('manualQuery').value!==prompt){$('manualQuery').value=prompt;$('manualQuery').hidden=true;$('copyStatus').textContent='';}
+}
+$('copyReviewQuery').onclick=async()=>{
+  const prompt=rankingRequest();if(!prompt)return;
+  try{await navigator.clipboard.writeText(prompt);$('copyStatus').textContent='검색 요청을 복사했어요.';}
+  catch{const field=$('manualQuery');field.value=prompt;field.hidden=false;field.focus();field.select();$('copyStatus').textContent='선택된 검색 요청을 복사해 주세요.';}
+};
 function render() {
   const list=$('results'); list.replaceChildren();
   const candidates=$('candidates'); candidates.replaceChildren();
@@ -712,7 +763,7 @@ function render() {
     const data=combinedEvidence(row), keys=sources(), sample=reviewedSample(row);
     const curated=diningReviews[row.id], assessed=curated?{[curated.platform]:curated.entries}:{};
     const {guide,editions}=guideRecord(row,region);
-    return {...row,data,sample,guide,editions,score:score(data,keys,assessed,guide),reviewCount:keys.reduce((sum,k)=>sum+(data[k]?.published||0),0)};
+    return {...row,data,sample,guide,editions,score:score(data,keys,assessed,guide,editions.length),reviewCount:keys.reduce((sum,k)=>sum+(data[k]?.published||0),0)};
   }).filter(row=>!guideOnly || row.editions.length).sort((a,b)=>{
     const guideOrder=sort==='years'?b.editions.length-a.editions.length:sort==='level'?guideBonus(b.guide)-guideBonus(a.guide):0;
     return guideOrder || (b.score?.value??-1)-(a.score?.value??-1) || a.distance-b.distance;
@@ -728,30 +779,14 @@ function render() {
   nearbyTotal=matching.length;nearbyPage=Math.min(nearbyPage,Math.max(0,Math.ceil(nearbyTotal/nearbyPageSize)-1));
   const pageRows=matching.slice(nearbyPage*nearbyPageSize,(nearbyPage+1)*nearbyPageSize);
   $('candidateTitle').textContent='주변 식당 '+nearbyTotal+'곳';
-  $('rankingTab').textContent='추천 순위 '+recommended.length+'곳';
+  $('rankingTab').textContent='저장 자료 순위 '+recommended.length+'곳';
   $('nearbyTab').textContent='주변 식당 '+nearbyTotal+'곳';
   $('activeArea').textContent=regionMessage || ((currentArea||'현재 위치')+' · 반경 '+Number($('radius').value)/1000+'km');
   $('nearbyPages').hidden=nearbyTotal<=nearbyPageSize;
   $('prevNearby').disabled=nearbyPage===0;$('nextNearby').disabled=(nearbyPage+1)*nearbyPageSize>=nearbyTotal;
   $('pageStatus').textContent=(nearbyPage+1)+' / '+Math.max(1,Math.ceil(nearbyTotal/nearbyPageSize));
   if(!recommended.length) list.append(node('p',regionMessage || '이 반경에서 리뷰 100개 이상과 평가가 확인된 식당이 없어요.'));
-  const research=$('researchReviews'), targets=recommended.length?recommended:matching.slice(0,rankLimit);
-  const namedArea=currentArea && currentArea!=='지도 중심' ? currentArea : '';
-  research.hidden=!center || !region;
-  $('liveReviews').hidden=research.hidden;
-  if(!research.hidden) {
-    research.textContent=targets.length?(recommended.length?'추천 식당':'가까운 후보')+' '+targets.length+'곳 최신 후기 검토 · ChatGPT 열기 ↗':'이 지역 조건으로 최신 맛집 찾기 · ChatGPT 열기 ↗';
-    const names=targets.map(p=>p.name+' ('+(p.address || p.area || '')+')').join('\n');
-    const providers=region==='JP'?'구글 지도와 타베로그':region==='INTL'?'구글 지도':'네이버와 구글 지도';
-    const order=sort==='years'?'공식 출처에서 확인한 선정 연도 수가 많은 순서(같은 연도는 1회)':sort==='level'?'확인된 최고 선정 등급순':'후기 기반 추천순';
-    const conditions=[namedArea,namedArea && '반경 '+Number($('radius').value)/1000+'km',includeMeat?'고기집 포함':'고기집 제외',guideOnly && guideName+'만','전체 리뷰 100개 이상',order].filter(Boolean).join(' · ');
-    const prompt=conditions+' 조건으로 최대 20곳을 정리해 줘. '+providers+'의 최신 공개 방문 후기를 웹 검색으로 검토하고 지점을 주소로 구별해 줘. 식당별로 실제 검토한 후기의 출처 링크와 날짜, 반복된 불만, 추천 메뉴, 같이 먹기 좋은 조합과 먹는 방법을 한국어로 정리해 줘. 선정 횟수에는 확인된 연도와 근거를 붙이고 확인하지 못한 정보는 미확인으로 표시해 줘.'+(names?'\n검토할 식당\n'+names:'');
-    research.href='https://chatgpt.com/?q='+encodeURIComponent(prompt);
-    const where=namedArea||('지도 중심 약 '+center[0].toFixed(2)+', '+center[1].toFixed(2)+' 반경 '+Number($('radius').value)/1000+'km');
-    const guide=region==='KR'?'블루리본서베이':region==='JP'?'타베로그 백명점·어워드':'현지 가이드';
-    $('liveReviews').textContent=namedArea?'이 지역의 최신 후기·선정점 검색 · ChatGPT ↗':'지도 중심 좌표로 최신 후기 검색 · ChatGPT ↗';
-    $('liveReviews').href='https://chatgpt.com/?q='+encodeURIComponent(where+' 주변 맛집을 지금 웹 검색해 줘. '+conditions+'. '+providers+'와 '+guide+'에서 이 지역의 식당을 새로 찾아 최대 20곳을 비교해 줘. 지점, 리뷰 수, 확인된 선정 연도, 추천 메뉴·조합, 먹는 팁과 원문 링크를 함께 정리해 줘. 근거가 없는 정보는 미확인으로 표시해 줘.');
-  }
+  updateReviewActions();
   visiblePlaces=listView==='nearby'?pageRows:recommended;
   drawMarkers();
   for(const row of pageRows) candidates.append(nearbyCard(row));
@@ -776,7 +811,7 @@ function render() {
     if(row.reviews) card.append(node('p','기본 자료 확인일 '+snapshotDate,'meta'));
     if(s) {
       const repeated=s.repeated.map(([k,n])=>issues[k]+' '+n+'건').join(', ');
-      card.append(node('p',(s.ratings?'별점 기준 ':'별점 미입력 기본 ')+s.base+'점'+(s.total?' · 검토 '+s.total+'건 중 부정 '+s.negative+'건 (−'+s.penalty+'점)':' · 검토한 후기 없음')+(s.repeat?' · 반복 불만 '+repeated+' (−'+s.repeat+'점)':'')+(s.bonus?' · 가이드 +'+s.bonus+'점':''),'meta'));
+      card.append(node('p',(s.ratings?'별점 기준 ':'별점 미입력 기본 ')+s.base+'점'+(s.total?' · 검토 '+s.total+'건 중 부정 '+s.negative+'건 (−'+s.penalty+'점)':' · 검토한 후기 없음')+(s.repeat?' · 반복 불만 '+repeated+' (−'+s.repeat+'점)':'')+(s.bonus?' · 선정 '+row.editions.length+'년 × '+selectionYearPoints+'점 + 최고 등급 '+guideBonus(row.guide)+'점':''),'meta'));
     }
     const edit=node('details');edit.append(node('summary','내가 확인한 후기 반영'));
     for(const key of sources()) edit.append(editor(row,key,row.data));
@@ -884,7 +919,7 @@ async function search(lat,lon,area='',options={}) {
   center=[lat,lon];currentArea=area;areaRegion=options.region||null;region=areaRegion;regionMessage='';pendingRows=null;expandNearby=null;$('moreNearby').hidden=true;
   nearbyPage=0;$('nameFilter').value='';rows=[];showPlace(null);
   $('applyLive').hidden=true;$('recovery').hidden=true;$('mapFrame').hidden=false;
-  $('sourceMaps').hidden=true;$('liveReviews').hidden=true;$('areaSearch').hidden=true;$('notice').textContent='';
+  $('sourceMaps').hidden=true;$('areaSearch').hidden=true;$('notice').textContent='';
   if(map)map.invalidateSize({pan:false});
   if(!options.keepView)fitRadius();
   $('areaSearch').hidden=true;
@@ -1057,14 +1092,19 @@ function clearArea(message) {
   cancelRegionLookup();stop();locationIntent++;center=null;areaRegion=null;currentArea='';regionMessage=message;
   try{sessionStorage.removeItem('ourcalendar.lastRegion');}catch{}
   rows=[];visiblePlaces=[];pendingRows=null;expandNearby=null;$('moreNearby').hidden=true;nearbyPage=0;$('nameFilter').value='';
-  $('applyLive').hidden=true;$('recovery').hidden=true;$('sourceMaps').hidden=true;$('liveReviews').hidden=true;$('mapFrame').hidden=true;
+  $('applyLive').hidden=true;$('recovery').hidden=true;$('sourceMaps').hidden=true;$('mapFrame').hidden=true;
   $('areaSearch').hidden=true;$('notice').textContent='';$('city').value='';
   showPlace(null);setRegionMessage(message);
 }
-$('regionQuery').oninput=()=>clearArea($('regionQuery').value.trim()?'지역명을 입력하고 지역 검색을 눌러 주세요.':'지역명이나 내 위치로 주변 식당을 검색하세요.');
+$('regionQuery').oninput=()=>clearArea($('regionQuery').value.trim()?'ChatGPT에서 맛집 순위를 보거나 지도에서 검색하세요.':'지역명이나 내 위치로 주변 식당을 검색하세요.');
 $('regionSearch').onsubmit=async e=>{
+  if(e.submitter?.value==='reviews' || !e.submitter) {
+    updateReviewActions();
+    if(!$('reviewQuery').value){e.preventDefault();$('regionQuery').focus();return;}
+    return;
+  }
   e.preventDefault();
-  const query=$('regionQuery').value.trim().replace(/\s+(?:맛집|음식점)\s*$/,'');if(!query)return;
+  const query=$('regionQuery').value.trim().replace(/\s+(?:맛집|음식점)\s*$/,'');if(!query){if(center)search(...center,currentArea,{region:areaRegion});else $('regionQuery').focus();return;}
   clearArea(query+' · 지역 찾는 중');
   const request=new AbortController();regionLookup=request;$('regionHint').textContent='지역을 찾고 있어요…';
   try {
@@ -1092,12 +1132,13 @@ $('gps').onclick=()=>{
   if(!navigator.geolocation){setRegionMessage('위치를 확인할 수 없어요. 지역명을 입력해 주세요.');return;}
   navigator.geolocation.getCurrentPosition(p=>{if(id===generation && intent===locationIntent)search(p.coords.latitude,p.coords.longitude);},()=>{if(id===generation && intent===locationIntent)setRegionMessage('위치를 확인할 수 없어요. 위치 권한을 확인하거나 지역명을 입력해 주세요.');},{timeout:12000});
 };
-$('radius').onchange=()=>{if(center)search(...center,currentArea,{region:areaRegion});};
+$('radius').onchange=()=>{if(center)search(...center,currentArea,{region:areaRegion});else updateReviewActions();};
 $('country').onchange=()=>{
   cancelRegionLookup();
   const country=$('country').value;
   if(center && (country==='auto'||country===areaRegion)){search(...center,currentArea,{region:areaRegion});return;}
-  $('regionQuery').value='';clearArea('선택한 국가에서 찾을 지역명을 입력하세요.');
+  if(center)$('regionQuery').value='';
+  clearArea($('regionQuery').value.trim()?'선택한 국가에서 이 지역을 검색해요.':'선택한 국가에서 찾을 지역명을 입력하세요.');
 };
 
 try {
